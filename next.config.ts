@@ -86,6 +86,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.in" },
     ],
   },
+  // Addresses from the previous website that Google still knows about.
+  async redirects() {
+    return [
+      { source: "/:locale(ar|en)/service", destination: "/:locale/services", permanent: true },
+      { source: "/service", destination: "/ar/services", permanent: true },
+      { source: "/:locale(ar|en)/testimonial", destination: "/:locale", permanent: true },
+      { source: "/testimonial", destination: "/ar", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

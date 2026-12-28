@@ -120,25 +120,28 @@ const db = usePostgres
   : sqliteAdapter({ client: { url: databaseURI } });
 
 /** Supabase Storage (S3-compatible) is enabled only when its env is present. */
-const storagePlugins =
-  process.env.S3_BUCKET && process.env.S3_ACCESS_KEY_ID
-    ? [
-        s3Storage({
-          collections: { media: true },
-          bucket: process.env.S3_BUCKET,
-          acl: "public-read",
-          config: {
-            endpoint: process.env.S3_ENDPOINT,
-            region: process.env.S3_REGION || "us-east-1",
-            forcePathStyle: true,
-            credentials: {
-              accessKeyId: process.env.S3_ACCESS_KEY_ID,
-              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "",
-            },
-          },
-        }),
-      ]
-    : [];
+const storageEnabled = Boolean(process.env.S3_BUCKET && process.env.S3_ACCESS_KEY_ID);
+
+const storagePlugins = [
+  s3Storage({
+    enabled: storageEnabled,
+    // The plugin adds its own columns to `media`. Insert them even when storage
+    // is off, so a migration created locally matches the production schema.
+    alwaysInsertFields: true,
+    collections: { media: true },
+    bucket: process.env.S3_BUCKET || "",
+    acl: "public-read",
+    config: {
+      endpoint: process.env.S3_ENDPOINT,
+      region: process.env.S3_REGION || "us-east-1",
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: process.env.S3_ACCESS_KEY_ID || "",
+        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "",
+      },
+    },
+  }),
+];
 
 export default buildConfig({
   // Set an absolute serverURL only in production (correct email/preview links).
