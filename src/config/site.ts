@@ -20,7 +20,7 @@ export const siteConfig = {
   phonePrimary: "+962792900008",
   phoneSecondary: "+962793200007",
   address: {
-    ar: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن",
+    ar: "خلدا، شارع وصفي التل، مجمع فهد جريسات، الطابق الثاني، عمّان، الأردن",
     en: "Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan",
   },
   hours: {
