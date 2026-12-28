@@ -127,6 +127,9 @@ const TEXT: Record<string, string> = {
     "الطلبات القادمة من نموذج التواصل في الموقع. غيّر الحالة أثناء المتابعة.",
   "Rich text — the main product write-up.": "الشرح الرئيسي للمنتج.",
   "Set a parent to make this a subcategory.": "اختر فئة أم لتصبح هذه فئة فرعية.",
+  "Shown on the product page. Leave the amount empty to hide the price (the page then shows the consultation / quote call to action).":
+    "يظهر في صفحة المنتج. اتركه فارغاً لإخفاء السعر، فيظهر بدلاً منه زر طلب استشارة أو عرض سعر.",
+  "Optional icon name.": "اسم أيقونة، اختياري.",
   "Short label, e.g. Water Solutions.": "اسم قصير، مثل: حلول المياه.",
   "Show on the homepage.": "إظهار في الصفحة الرئيسية.",
   "Summary shown in listings and the hero.": "ملخص يظهر في القوائم وأعلى الصفحة.",

@@ -8,8 +8,8 @@ import type { BusinessCard } from "@/config/cards";
 import styles from "./card.module.css";
 
 /**
- * Digital business card. Opens with water rising through the screen, a drop
- * landing, and the logo surfacing; tapping turns the card to the contact side.
+ * Digital business card. Opens with water filling the screen and settling
+ * low, a drop landing in it, and the logo appearing above; tapping turns the card to the contact side.
  * With reduced motion the finished front is shown at once.
  */
 export function CardView({ card }: { card: BusinessCard }) {
@@ -32,20 +32,16 @@ export function CardView({ card }: { card: BusinessCard }) {
           <div className={styles.water}>
             <WaterSurface
               className={styles.surface}
-              colors={["var(--sky)", "var(--naqi-blue)", "#12507f"]}
+              colors={["var(--blue-100)", "var(--sky)", "var(--naqi-blue)"]}
             />
             <div className={styles.depth} />
           </div>
-          <WaterSurface
-            className={styles.tide}
-            colors={["var(--sky)", "var(--naqi-blue)", "#155e96"]}
-          />
           <span aria-hidden className={styles.drop} />
           <span aria-hidden className={styles.ripple} />
           <span aria-hidden className={`${styles.ripple} ${styles.rippleLate}`} />
           <div className={styles.front}>
             <Image
-              src="/brand/logo-v-white.svg"
+              src="/brand/logo-v-color.svg"
               alt="نقي الرابية"
               width={280}
               height={264}
