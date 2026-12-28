@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
@@ -12,21 +13,48 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ProductCard } from "@/components/site/product-card";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
-import { getProductsByCategory } from "@/data/products";
-import { getCategoryContent, categoryContent } from "@/content/product-categories";
+import { getCmsCategory, getProductCategories, getProductsByCategory } from "@/data/products";
+import {
+  getCategoryContent,
+  categoryContent,
+  type CategoryContent,
+} from "@/content/product-categories";
 import { termForCategory } from "@/content/terminology";
 import { AlsoKnownAs } from "@/components/site/also-known-as";
 import { getCategoryLabel } from "@/data/products.static";
 import { approvedImages } from "@/config/images";
 
-export const dynamicParams = false;
+// Categories created in the admin get a page on first visit.
+export const dynamicParams = true;
 export const revalidate = 300;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const keys = new Set([
+    ...Object.keys(categoryContent),
+    ...(await getProductCategories()).map((c) => c.key),
+  ]);
   return routing.locales.flatMap((locale) =>
-    Object.keys(categoryContent).map((category) => ({ locale, category })),
+    [...keys].map((category) => ({ locale, category })),
   );
 }
+
+/**
+ * Written landing copy for the core categories; categories added in the admin
+ * use their own name and description. Null = no such category (404).
+ */
+const resolveContent = cache(
+  async (key: string): Promise<(Omit<CategoryContent, "image"> & Partial<Pick<CategoryContent, "image">>) | null> => {
+    const written = getCategoryContent(key);
+    if (written) return written;
+    const c = await getCmsCategory(key);
+    if (!c) return null;
+    const lead = {
+      ar: c.description.ar || `تصفّح منتجات ${c.label.ar} من نقي الرابية.`,
+      en: c.description.en || `Browse ${c.label.en} from Naqi Al Rabia.`,
+    };
+    return { key, title: c.label, metaTitle: c.label, metaDescription: lead, lead, intro: [] };
+  },
+);
 
 /** Contextual guide links per category (created in the guides section). */
 const categoryGuides: Record<string, string[]> = {
@@ -43,14 +71,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: requestedLocale, category } = await params;
   const locale = requireLocale(requestedLocale);
-  const c = getCategoryContent(category);
+  const c = await resolveContent(category);
   if (!c) return {};
   return pageMetadata({
     locale,
     path: `/products/category/${category}`,
     title: c.metaTitle[locale],
     description: c.metaDescription[locale],
-    image: { url: approvedImages[c.image].src, alt: c.title[locale] },
+    ...(c.image ? { image: { url: approvedImages[c.image].src, alt: c.title[locale] } } : {}),
   });
 }
 
@@ -63,7 +91,7 @@ export default async function ProductCategoryPage({
   const locale = requireLocale(requestedLocale);
   setRequestLocale(locale);
 
-  const content = getCategoryContent(category);
+  const content = await resolveContent(category);
   if (!content) notFound();
 
   const products = await getProductsByCategory(category);

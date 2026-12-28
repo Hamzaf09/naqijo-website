@@ -1,15 +1,16 @@
 import type { LocalizedString, LocalizedRichText } from "@/data/product-types";
-import type { MediaImage } from "@/lib/payload/map";
+import { cache } from "react";
+import { getPayloadClient } from "@/lib/payload/client";
+import { L, mapMedia, type MediaImage } from "@/lib/payload/map";
 import { toRichText } from "@/lib/rich-text";
 import { services as staticServices } from "@/content/services";
 import { approvedImages, type ApprovedImageKey } from "@/config/images";
 
 /**
- * Service data access — sourced ENTIRELY from the static content in
- * `src/content/services.ts` (committed to the repo). No Payload / Supabase /
- * database query is involved, so the service detail pages render even when the
- * database is unavailable (this is what previously caused the /services/* 500s).
- * Signatures are unchanged, so the listing, detail and sitemap pages work as-is.
+ * Service data access. Published services in the admin are what the site shows;
+ * the committed content in `src/content/services.ts` takes over whenever the
+ * database is unreachable, returns nothing usable, or has no services — a
+ * database problem must never turn /services/* into a 500 (it once did).
  */
 
 export interface ServiceFeature {
@@ -66,14 +67,65 @@ function buildService(slug: string): Service | null {
   };
 }
 
-export async function getAllServices(): Promise<Service[]> {
-  return SLUG_ORDER.map(buildService).filter((s): s is Service => s !== null);
+const staticServiceList = (): Service[] =>
+  SLUG_ORDER.map(buildService).filter((s): s is Service => s !== null);
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function mapService(doc: any): Service | null {
+  const slug = typeof doc.slug === "string" ? doc.slug : "";
+  const name = L(doc.name);
+  if (!slug || !name.ar) return null;
+  const full = doc.fullDescription;
+  const headline = L(doc.headline);
+  return {
+    slug,
+    order: typeof doc.order === "number" ? doc.order : 0,
+    icon: typeof doc.icon === "string" ? doc.icon : null,
+    name,
+    headline: headline.ar ? headline : name,
+    shortDescription: L(doc.shortDescription),
+    fullDescription:
+      full?.ar?.root || full?.en?.root
+        ? { ar: full.ar ?? full.en, en: full.en ?? full.ar }
+        : null,
+    // Keep the approved photo when the admin has not chosen one.
+    heroImage: mapMedia(doc.heroImage) ?? buildService(slug)?.heroImage ?? null,
+    gallery: (Array.isArray(doc.gallery) ? doc.gallery : [])
+      .map(mapMedia)
+      .filter((m: MediaImage | null): m is MediaImage => m !== null),
+    features: (Array.isArray(doc.features) ? doc.features : []).map((f: any) => ({
+      title: L(f.title),
+      description: L(f.description),
+    })),
+    process: (Array.isArray(doc.process) ? doc.process : []).map((p: any) => L(p.step)),
+  };
 }
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
+/** One read per request, shared by the listing, detail and metadata calls. */
+export const getAllServices = cache(async (): Promise<Service[]> => {
+  try {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: "services",
+      locale: "all",
+      where: { _status: { equals: "published" } },
+      sort: "order",
+      limit: 50,
+      depth: 1,
+    });
+    const list = res.docs.map(mapService).filter((s): s is Service => s !== null);
+    if (list.length > 0) return list;
+  } catch (err) {
+    console.error("[services] CMS read failed — using built-in content.", err);
+  }
+  return staticServiceList();
+});
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
-  return buildService(slug);
+  return (await getAllServices()).find((s) => s.slug === slug) ?? null;
 }
 
 export async function getServiceSlugs(): Promise<string[]> {
-  return [...SLUG_ORDER];
+  return (await getAllServices()).map((s) => s.slug);
 }

@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'contact-requests': ContactRequest;
     users: User;
     media: Media;
     categories: Category;
@@ -105,6 +106,7 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    'contact-requests': ContactRequestsSelect<false> | ContactRequestsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -185,6 +187,31 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Requests sent from the website contact form. Change the status as you follow up.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-requests".
+ */
+export interface ContactRequest {
+  id: number;
+  state: 'new' | 'contacted' | 'done' | 'rejected';
+  name: string;
+  phone: string;
+  email?: string | null;
+  intent: 'purchase' | 'maintenance' | 'consultation';
+  propertyType?: ('villa' | 'apartment' | 'commercial' | 'restaurant' | 'office') | null;
+  city?: string | null;
+  notes?: string | null;
+  /**
+   * Internal — the customer never sees this.
+   */
+  staffNotes?: string | null;
+  notification?: ('sent' | 'failed' | 'not_configured') | null;
+  locale?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -199,6 +226,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -303,9 +331,13 @@ export interface Category {
   id: number;
   name: string;
   /**
-   * URL key, e.g. central-filtration. Auto-filled from the name.
+   * Page address, e.g. central-filtration. Leave empty to generate it from the name.
    */
-  slug: string;
+  slug?: string | null;
+  /**
+   * Introduction shown on the category page of categories added here.
+   */
+  description?: string | null;
   /**
    * Set a parent to make this a subcategory.
    */
@@ -337,9 +369,9 @@ export interface Product {
   name: string;
   sku?: string | null;
   /**
-   * URL segment, e.g. central-filter-jumbo. Auto-filled from the English name.
+   * Page address, e.g. central-filter-jumbo. Leave empty to generate it from the name.
    */
-  slug: string;
+  slug?: string | null;
   category?: (number | null) | Category;
   /**
    * Optional — a child of the category.
@@ -474,9 +506,9 @@ export interface Service {
    */
   headline: string;
   /**
-   * URL segment. Auto-filled from the name — keep it stable.
+   * Page address. Leave empty to generate it from the title (Arabic works too). Keep it stable after publishing.
    */
-  slug: string;
+  slug?: string | null;
   shortDescription: string;
   fullDescription?: {
     root: {
@@ -541,9 +573,9 @@ export interface Project {
   order?: number | null;
   title: string;
   /**
-   * URL segment. Auto-filled from the name — keep it stable.
+   * Page address. Leave empty to generate it from the title (Arabic works too). Keep it stable after publishing.
    */
-  slug: string;
+  slug?: string | null;
   /**
    * e.g. Residential villa.
    */
@@ -600,6 +632,10 @@ export interface Testimonial {
    * Lower numbers show first.
    */
   order?: number | null;
+  /**
+   * Tick only for a real customer you can identify. Shows the “verified” badge.
+   */
+  verified?: boolean | null;
   customerName: string;
   company?: string | null;
   /**
@@ -679,11 +715,20 @@ export interface Banner {
  */
 export interface Post {
   id: number;
+  /**
+   * Where it appears on the website.
+   */
+  kind: 'article' | 'guide';
+  author: 'founder' | 'team';
+  /**
+   * Date shown to readers.
+   */
+  date?: string | null;
   title: string;
   /**
-   * URL segment. Auto-filled from the name — keep it stable.
+   * Page address. Leave empty to generate it from the title (Arabic works too). Keep it stable after publishing.
    */
-  slug: string;
+  slug?: string | null;
   excerpt?: string | null;
   tags?:
     | {
@@ -1366,6 +1411,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'contact-requests';
+        value: number | ContactRequest;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -1505,6 +1554,25 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-requests_select".
+ */
+export interface ContactRequestsSelect<T extends boolean = true> {
+  state?: T;
+  name?: T;
+  phone?: T;
+  email?: T;
+  intent?: T;
+  propertyType?: T;
+  city?: T;
+  notes?: T;
+  staffNotes?: T;
+  notification?: T;
+  locale?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -1517,6 +1585,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -1598,6 +1667,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface CategoriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  description?: T;
   parent?: T;
   order?: T;
   status?: T;
@@ -1772,6 +1842,7 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface TestimonialsSelect<T extends boolean = true> {
   featured?: T;
   order?: T;
+  verified?: T;
   customerName?: T;
   company?: T;
   jobTitle?: T;
@@ -1830,6 +1901,9 @@ export interface BannersSelect<T extends boolean = true> {
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
+  kind?: T;
+  author?: T;
+  date?: T;
   title?: T;
   slug?: T;
   excerpt?: T;
@@ -2300,6 +2374,10 @@ export interface Setting {
    */
   whatsapp?: string | null;
   email?: string | null;
+  /**
+   * Who receives an e-mail for each website request. Separate addresses with commas. Empty = the public e-mail above.
+   */
+  requestEmails?: string | null;
   address?: string | null;
   workingHours?: string | null;
   /**
@@ -2456,6 +2534,7 @@ export interface SettingsSelect<T extends boolean = true> {
       };
   whatsapp?: T;
   email?: T;
+  requestEmails?: T;
   address?: T;
   workingHours?: T;
   mapUrl?: T;
@@ -2625,6 +2704,7 @@ export interface TaskCreateCollectionExport {
     name: string;
     batchSize?: number | null;
     collectionSlug:
+      | 'contact-requests'
       | 'users'
       | 'media'
       | 'categories'

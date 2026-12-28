@@ -8,6 +8,7 @@ import {
   Check,
   MessageCircle,
   Mail,
+  Send,
   Home,
   Wrench,
   PackagePlus,
@@ -53,6 +54,10 @@ type Dict = {
   successBody: string;
   continueWhatsapp: string;
   returnHome: string;
+  send: string;
+  sending: string;
+  sendFailed: string;
+  tooMany: string;
 };
 
 /** Icon per request intent, with a graceful fallback. */
@@ -68,7 +73,12 @@ const schema = z.object({
   city: z.string().optional(),
   notes: z.string().optional(),
   name: z.string().min(2),
-  phone: z.string().min(6),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^[+\d٠-٩\s().-]+$/)
+    .refine((v) => (v.match(/[\d٠-٩]/g) ?? []).length >= 6),
   email: z.string().email().optional().or(z.literal("")),
 });
 type FormValues = z.infer<typeof schema>;
@@ -88,6 +98,9 @@ export function RequestFlow({
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
   const [waUrl, setWaUrl] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [website, setWebsite] = useState("");
   const {
     register,
     handleSubmit,
@@ -124,22 +137,38 @@ export function RequestFlow({
   const whatsAppUrl = (v: FormValues) =>
     `https://wa.me/${contact.whatsapp.replace(/[^\d]/g, "")}?text=${encodeURIComponent(compose(v))}`;
 
-  // Primary: validate, prepare the WhatsApp link, then show the success screen
-  // (no immediate redirect — the visitor continues from there).
-  const goWhatsApp = handleSubmit((v) => {
+  // Save the request first; "received" is shown only once the server confirms it.
+  // When saving fails, WhatsApp and e-mail stay available as a way through.
+  const submit = handleSubmit(async (v) => {
+    if (sending) return;
+    setSending(true);
+    setFailure(null);
     setWaUrl(whatsAppUrl(v));
-    setDone(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...v, locale, website }),
+      });
+      if (res.ok) setDone(true);
+      else setFailure(res.status === 429 ? dict.tooMany : dict.sendFailed);
+    } catch {
+      setFailure(dict.sendFailed);
+    } finally {
+      setSending(false);
+    }
   });
 
-  // Secondary: open the mail client with the request, then show success.
+  const goWhatsApp = handleSubmit((v) => {
+    window.open(whatsAppUrl(v), "_blank", "noopener,noreferrer");
+  });
+
   const goEmail = handleSubmit((v) => {
     const subject = locale === "ar" ? "طلب استشارة من الموقع" : "Website request";
-    setWaUrl(whatsAppUrl(v));
     window.open(
       `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose(v))}`,
       "_self",
     );
-    setDone(true);
   });
 
   const next = async () => {
@@ -325,12 +354,36 @@ export function RequestFlow({
           <div className="mt-1 rounded-[var(--radius-lg)] border border-border bg-[color-mix(in_srgb,var(--bg-subtle)_55%,transparent)] p-5 sm:col-span-2">
             <p className="font-semibold text-fg">{dict.finishTitle}</p>
             <p className="mb-5 mt-1 text-sm text-fg-muted">{dict.finishHint}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button type="button" variant="gold" size="lg" className="w-full sm:flex-1" onClick={goWhatsApp}>
+            {/* Hidden from people; only bots fill it. */}
+            <div aria-hidden className="absolute -start-[9999px] size-px overflow-hidden">
+              <label>
+                Website
+                <input value={website} onChange={(e) => setWebsite(e.target.value)} type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+            <Button
+              type="button"
+              variant="gold"
+              size="lg"
+              className="w-full"
+              onClick={submit}
+              disabled={sending}
+              aria-busy={sending}
+            >
+              <Send className="size-5 rtl:-scale-x-100" aria-hidden />
+              {sending ? dict.sending : dict.send}
+            </Button>
+            {failure ? (
+              <p role="alert" className="mt-4 text-sm font-medium text-danger">
+                {failure}
+              </p>
+            ) : null}
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <Button type="button" variant="outline" size="lg" className="w-full sm:flex-1" onClick={goWhatsApp}>
                 <MessageCircle className="size-5" aria-hidden />
                 {dict.whatsapp}
               </Button>
-              <Button type="button" variant="outline" size="lg" className="w-full sm:w-auto" onClick={goEmail}>
+              <Button type="button" variant="outline" size="lg" className="w-full sm:flex-1" onClick={goEmail}>
                 <Mail className="size-5" aria-hidden />
                 {dict.email}
               </Button>

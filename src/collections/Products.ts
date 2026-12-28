@@ -1,19 +1,9 @@
 import type { CollectionConfig } from "payload";
-import { revalidatePath } from "next/cache";
-import { anyone } from "../access/authenticated";
+import { publishedOrStaff } from "../access/authenticated";
 import { canDelete, canWrite } from "../access/roles";
 import { auditFields, auditStamp } from "../lib/payload/audit";
+import { revalidateSite } from "../lib/payload/revalidate";
 import { formatSlug } from "../lib/payload/format-slug";
-
-const revalidateProductPages = <T>({ doc }: { doc: T }): T => {
-  try {
-    revalidatePath("/ar", "layout");
-    revalidatePath("/en", "layout");
-  } catch {
-    // Not running inside a Next.js request (CLI / seed) — nothing to revalidate.
-  }
-  return doc;
-};
 
 /**
  * Products — the flagship collection. A tabbed editor (not one giant form)
@@ -39,7 +29,7 @@ export const Products: CollectionConfig = {
       typeof doc?.slug === "string" ? `/ar/products/${doc.slug}` : null,
   },
   access: {
-    read: anyone,
+    read: publishedOrStaff,
     create: canWrite,
     update: canWrite,
     delete: canDelete,
@@ -52,8 +42,7 @@ export const Products: CollectionConfig = {
     beforeChange: [auditStamp],
     // Push admin edits to the public site right away (ISR would otherwise wait
     // up to 5 minutes). No-op outside a Next request (e.g. seed scripts).
-    afterChange: [revalidateProductPages],
-    afterDelete: [revalidateProductPages],
+    ...revalidateSite,
   },
   fields: [
     // ── Sidebar quick controls ────────────────────────────────
@@ -114,13 +103,12 @@ export const Products: CollectionConfig = {
             {
               name: "slug",
               type: "text",
-              required: true,
               unique: true,
               index: true,
               hooks: { beforeValidate: [formatSlug("name")] },
               admin: {
                 description:
-                  "URL segment, e.g. central-filter-jumbo. Auto-filled from the English name.",
+                  "Page address, e.g. central-filter-jumbo. Leave empty to generate it from the name.",
               },
             },
             {

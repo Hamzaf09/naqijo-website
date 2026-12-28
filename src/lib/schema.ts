@@ -198,6 +198,8 @@ export function articleSchema(opts: {
   datePublished: string;
   dateModified?: string;
   image?: string;
+  /** Set only for articles really signed by a person (the founder). */
+  authorName?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -211,8 +213,10 @@ export function articleSchema(opts: {
     ...(opts.image
       ? { image: opts.image.startsWith("http") ? opts.image : absoluteUrl(opts.image) }
       : {}),
-    // Authored and published by the company itself — no fabricated author identity.
-    author: { "@id": ORG_ID, name: names[opts.locale] },
+    // Company-authored unless the admin marked the founder as the author.
+    author: opts.authorName
+      ? { "@type": "Person", name: opts.authorName, worksFor: { "@id": ORG_ID } }
+      : { "@id": ORG_ID, name: names[opts.locale] },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": WEBSITE_ID },
   };

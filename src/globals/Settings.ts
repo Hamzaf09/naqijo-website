@@ -1,5 +1,6 @@
 import type { GlobalConfig } from "payload";
-import { anyone } from "../access/authenticated";
+import { revalidateSite } from "../lib/payload/revalidate";
+import { anyone, authenticatedField } from "../access/authenticated";
 import { isAdmin } from "../access/roles";
 
 /**
@@ -11,6 +12,7 @@ export const Settings: GlobalConfig = {
   slug: "settings",
   admin: { group: "Configuration" },
   access: { read: anyone, update: isAdmin },
+  hooks: { afterChange: revalidateSite.afterChange },
   fields: [
     {
       type: "tabs",
@@ -34,6 +36,16 @@ export const Settings: GlobalConfig = {
             },
             { name: "whatsapp", type: "text", admin: { description: "Consultation WhatsApp, e.g. +962792900008" } },
             { name: "email", type: "text" },
+            {
+              name: "requestEmails",
+              type: "text",
+              // The Settings global is publicly readable; this list is staff-only.
+              access: { read: authenticatedField },
+              admin: {
+                description:
+                  "Who receives an e-mail for each website request. Separate addresses with commas. Empty = the public e-mail above.",
+              },
+            },
             { name: "address", type: "textarea", localized: true },
             { name: "workingHours", type: "text", localized: true },
             { name: "mapUrl", type: "text", admin: { description: "Google Maps link." } },

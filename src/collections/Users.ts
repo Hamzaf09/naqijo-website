@@ -29,6 +29,7 @@ export const Users: CollectionConfig = {
     create: isAdmin,
     update: isAdminOrSelf,
     delete: isAdmin,
+    unlock: isAdmin,
     admin: ({ req }) => Boolean(req.user),
   },
   fields: [

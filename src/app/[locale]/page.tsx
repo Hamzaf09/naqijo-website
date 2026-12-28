@@ -289,6 +289,8 @@ export default async function HomePage({
           </div>
           <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-3">
             {testimonialItems.map((tst) => {
+              // Built-in fallback quotes carry no rating, so they show no stars.
+              const rating = "rating" in tst ? tst.rating : undefined;
               const name = tst.name[locale];
               const initials = name
                 .split(/\s+/)
@@ -302,11 +304,21 @@ export default async function HomePage({
                   as="div"
                   className="flex flex-col rounded-[var(--radius-xl)] border border-border bg-surface p-8 shadow-[var(--shadow-xs)] transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[var(--shadow-lg)] lg:p-9"
                 >
-                  <div className="flex items-center gap-1 text-gold" aria-label="5 / 5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-[1.05rem] fill-current" aria-hidden />
-                    ))}
-                  </div>
+                  {typeof rating === "number" ? (
+                    <div
+                      role="img"
+                      className="flex items-center gap-1 text-gold"
+                      aria-label={`${rating} / 5`}
+                    >
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`size-[1.05rem] ${i < rating ? "fill-current" : "opacity-35"}`}
+                          aria-hidden
+                        />
+                      ))}
+                    </div>
+                  ) : null}
                   <p className="mt-5 flex-1 font-text text-[1.15rem] leading-[1.9] text-fg">
                     {tst.quote[locale]}
                   </p>
@@ -317,7 +329,9 @@ export default async function HomePage({
                     <div className="min-w-0">
                       <p className="flex items-center gap-1.5 font-semibold text-fg">
                         {name}
-                        <BadgeCheck className="size-4 shrink-0 text-primary" aria-label={locale === "ar" ? "عميل موثّق" : "verified"} />
+                        {"verified" in tst && tst.verified ? (
+                          <BadgeCheck className="size-4 shrink-0 text-primary" aria-label={locale === "ar" ? "عميل موثّق" : "verified"} />
+                        ) : null}
                       </p>
                       <p className="text-sm text-fg-muted">{tst.role[locale]}</p>
                     </div>

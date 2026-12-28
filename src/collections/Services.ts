@@ -1,7 +1,8 @@
 import type { CollectionConfig } from "payload";
-import { anyone } from "../access/authenticated";
+import { publishedOrStaff } from "../access/authenticated";
 import { canDelete, canWrite } from "../access/roles";
 import { auditFields, auditStamp } from "../lib/payload/audit";
+import { revalidateSite } from "../lib/payload/revalidate";
 import { seoGroup, slugField } from "../lib/payload/fields";
 
 /**
@@ -18,13 +19,13 @@ export const Services: CollectionConfig = {
       typeof doc?.slug === "string" ? `/ar/services/${doc.slug}` : null,
   },
   access: {
-    read: anyone,
+    read: publishedOrStaff,
     create: canWrite,
     update: canWrite,
     delete: canDelete,
   },
   versions: { drafts: { autosave: false }, maxPerDoc: 20 },
-  hooks: { beforeChange: [auditStamp] },
+  hooks: { beforeChange: [auditStamp], ...revalidateSite },
   fields: [
     {
       name: "featured",

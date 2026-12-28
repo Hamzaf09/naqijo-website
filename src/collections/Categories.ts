@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
-import { anyone } from "../access/authenticated";
 import { canDelete, canWrite } from "../access/roles";
+import { revalidateSite } from "../lib/payload/revalidate";
 import { formatSlug } from "../lib/payload/format-slug";
 
 /**
@@ -15,22 +15,30 @@ export const Categories: CollectionConfig = {
     group: "Catalog",
   },
   access: {
-    read: anyone,
+    read: ({ req }) => (req.user ? true : { status: { equals: "published" } }),
     create: canWrite,
     update: canWrite,
     delete: canDelete,
   },
+  hooks: { ...revalidateSite },
   fields: [
     { name: "name", type: "text", localized: true, required: true },
     {
       name: "slug",
       type: "text",
-      required: true,
       unique: true,
       index: true,
       hooks: { beforeValidate: [formatSlug("name")] },
       admin: {
-        description: "URL key, e.g. central-filtration. Auto-filled from the name.",
+        description: "Page address, e.g. central-filtration. Leave empty to generate it from the name.",
+      },
+    },
+    {
+      name: "description",
+      type: "textarea",
+      localized: true,
+      admin: {
+        description: "Introduction shown on the category page of categories added here.",
       },
     },
     {

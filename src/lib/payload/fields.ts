@@ -18,11 +18,12 @@ export const seoGroup: Field = {
 export const slugField = (fallback = "name"): Field => ({
   name: "slug",
   type: "text",
-  required: true,
+  // Not `required`: the admin form would block saving before the server hook
+  // gets a chance to generate it. `formatSlug` always yields a value.
   unique: true,
   index: true,
   hooks: { beforeValidate: [formatSlug(fallback)] },
   admin: {
-    description: "URL segment. Auto-filled from the name — keep it stable.",
+    description: "Page address. Leave empty to generate it from the title (Arabic works too). Keep it stable after publishing.",
   },
 });

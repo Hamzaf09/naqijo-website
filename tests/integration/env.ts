@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const dir = path.resolve(__dirname, "../../.test-db");
+// One folder per worker: test files run in parallel and must not share a database.
+const dir = path.resolve(__dirname, "../../.test-db", process.env.VITEST_POOL_ID ?? "1");
 fs.rmSync(dir, { recursive: true, force: true });
 fs.mkdirSync(dir, { recursive: true });
 

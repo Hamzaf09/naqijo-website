@@ -14,6 +14,7 @@ export const mainNav: NavItem[] = [
   { key: "services", href: "/services" },
   { key: "products", href: "/products" },
   { key: "projects", href: "/projects" },
+  { key: "blog", href: "/blog" },
   { key: "consultation", href: "/consultation" },
   { key: "contact", href: "/contact" },
 ];
@@ -29,6 +30,7 @@ export const footerNav: Record<string, NavItem[]> = {
   company: [
     { key: "about", href: "/about" },
     { key: "projects", href: "/projects" },
+    { key: "blog", href: "/blog" },
     { key: "guides", href: "/guides" },
     { key: "consultation", href: "/consultation" },
     { key: "faq", href: "/faq" },

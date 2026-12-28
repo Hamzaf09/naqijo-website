@@ -9,6 +9,8 @@ export interface Testimonial {
   role: LocalizedString;
   rating: number;
   photo: MediaImage | null;
+  /** Ticked in the admin for a customer the team can identify. */
+  verified: boolean;
 }
 
 const PUBLISHED = { _status: { equals: "published" } } as const;
@@ -27,6 +29,7 @@ function mapTestimonial(doc: any): Testimonial {
     },
     rating: typeof doc.rating === "number" ? doc.rating : 5,
     photo: mapMedia(doc.photo),
+    verified: doc.verified === true,
   };
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
