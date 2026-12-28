@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { WaterSurface } from "@/components/site/water-surface";
 import { buttonVariants } from "@/ui/button";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
  * single navy scrim for legibility. Monumental Thmanyah Black headline, sky-blue
  * accent to guide the eye, one gold action. Gentle scroll zoom + staged reveal.
  */
-export function HomeHero({ content }: { locale: Locale; content: HeroContent }) {
+export function HomeHero({ locale, content }: { locale: Locale; content: HeroContent }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
@@ -52,19 +53,19 @@ export function HomeHero({ content }: { locale: Locale; content: HeroContent }) 
         </motion.div>
       </motion.div>
 
-      {/* Single navy scrim — bottom-weighted for text legibility (AA). */}
+      {/* Navy scrim — weighted to the bottom and the text side for legibility (AA). */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(to top, rgba(8,33,56,0.96) 0%, rgba(8,33,56,0.80) 30%, rgba(8,33,56,0.44) 56%, rgba(8,33,56,0.12) 80%, rgba(8,33,56,0) 100%)",
+            `linear-gradient(to top, rgba(8,33,56,0.92) 0%, rgba(8,33,56,0.62) 34%, rgba(8,33,56,0.2) 66%, rgba(8,33,56,0) 100%), linear-gradient(to ${locale === "ar" ? "left" : "right"}, rgba(8,33,56,0.86) 0%, rgba(8,33,56,0.62) 38%, rgba(8,33,56,0) 72%)`,
         }}
       />
 
       <motion.div
         style={{ opacity: fade }}
-        className="mx-auto w-full max-w-[1320px] px-5 pb-16 pt-40 sm:px-8 lg:px-12 lg:pb-24"
+        className="mx-auto w-full max-w-[1320px] px-5 pb-28 pt-40 sm:px-8 lg:px-12 sm:pb-40 lg:pb-44"
       >
         <div className="max-w-3xl text-white">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.35 }}>
@@ -110,7 +111,8 @@ export function HomeHero({ content }: { locale: Locale; content: HeroContent }) 
         </div>
       </motion.div>
 
-      <span aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-[3px] bg-gold" />
+      {/* The photo ends in water that flows into the page below. */}
+      <WaterSurface className="absolute inset-x-0 -bottom-px h-[70px] sm:h-[110px]" />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Small brand eyebrow: a gold tick + tracked label (blue on light, gold on dark bands). */
+/** Small brand eyebrow: a tracked label (blue on light, gold on dark bands). */
 export function Eyebrow({
   children,
   tone = "default",
@@ -13,12 +13,11 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.2em]",
+        "inline-block font-sans text-xs font-medium uppercase tracking-[0.2em] rtl:text-[0.95rem] rtl:font-semibold",
         tone === "onDark" ? "text-gold" : "text-primary",
         className,
       )}
     >
-      <span aria-hidden className="h-px w-8 bg-gold" />
       {children}
     </span>
   );

@@ -72,7 +72,6 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
                     }
                     locale={locale}
                     ratio={i % 3 === 0 ? "21/9" : "4/3"}
-                    signature
                     className="transition-transform duration-500 group-hover:scale-[1.01]"
                     sizes="(max-width: 640px) 100vw, 640px"
                   />

@@ -30,9 +30,7 @@ export function PostCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-      ) : (
-        <span aria-hidden className="block h-1.5 bg-gold" />
-      )}
+      ) : null}
       <div className="flex flex-1 flex-col p-6 lg:p-7">
         <time dateTime={post.date} className="text-sm text-fg-subtle">
           {formatDate(post.date, locale)}

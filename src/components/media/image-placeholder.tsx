@@ -45,11 +45,6 @@ export function ImagePlaceholder({
           {label}
         </span>
       </span>
-      {/* Gold "flow" signature */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-[3px] bg-gold/80"
-      />
     </div>
   );
 }

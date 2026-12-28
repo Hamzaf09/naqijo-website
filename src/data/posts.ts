@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { SerializedEditorState } from "lexical";
 import type { Where } from "payload";
 import { getPayloadClient } from "@/lib/payload/client";
@@ -81,7 +82,7 @@ const published = (kind: PostKind): { and: Where[] } => ({
 });
 
 /** Published posts in `locale`, newest first. Empty when the database is unreachable. */
-export async function getPosts(kind: PostKind, locale: Locale): Promise<Post[]> {
+export const getPosts = cache(async (kind: PostKind, locale: Locale): Promise<Post[]> => {
   try {
     const payload = await getPayloadClient();
     const res = await payload.find({
@@ -97,7 +98,7 @@ export async function getPosts(kind: PostKind, locale: Locale): Promise<Post[]> 
     console.error("[posts] list read failed.", err);
     return [];
   }
-}
+});
 
 export async function getPostBySlug(
   kind: PostKind,

@@ -8,6 +8,6 @@ export const config = {
   // Next internals, and static files. `admin`/`api` are owned by Payload (the
   // (payload) route group), `inbox` is the staff AI-assistant dashboard (Arabic
   // only, not part of the public localized site) and `health` is an unlocalized route handler — none
-  // may be locale-prefixed.
-  matcher: ["/((?!api|admin|inbox|health|_next|_vercel|.*\\..*).*)"],
+  // may be locale-prefixed. `card/` holds the bilingual digital business cards.
+  matcher: ["/((?!api|admin|inbox|health|card/|_next|_vercel|.*\\..*).*)"],
 };

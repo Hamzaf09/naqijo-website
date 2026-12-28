@@ -104,7 +104,6 @@ export default async function ProjectDetailPage({
                 locale={locale}
                 ratio="21/9"
                 priority
-                signature
                 className="shadow-[var(--shadow-lg)]"
                 sizes="(max-width: 1320px) 100vw, 1320px"
               />

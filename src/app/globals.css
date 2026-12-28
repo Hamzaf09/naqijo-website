@@ -188,3 +188,14 @@
   padding: 0.6em 0.9em;
   text-align: start;
 }
+
+/* Water surface (components/site/water-surface.tsx) */
+.water-drift {
+  animation: water-drift linear infinite;
+  will-change: transform;
+}
+@keyframes water-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

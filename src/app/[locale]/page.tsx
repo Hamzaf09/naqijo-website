@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { Star, BadgeCheck } from "lucide-react";
+import { Award, BadgeCheck, Droplets, Layers, ShieldCheck, Star } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { requireLocale } from "@/i18n/routing";
@@ -15,6 +15,8 @@ import { HomeHero } from "@/components/site/home-hero";
 import { FeaturedProducts } from "@/components/site/featured-products";
 import { SolutionRow } from "@/components/site/solution-row";
 import { CtaBand } from "@/components/site/cta-band";
+import { WaterSurface } from "@/components/site/water-surface";
+import { LatestPosts } from "@/components/site/latest-posts";
 import { FounderSection } from "@/components/site/founder-section";
 import { Reveal, RevealGroup, RevealImage } from "@/components/motion/reveal";
 import { getHomepage } from "@/data/homepage";
@@ -43,6 +45,9 @@ export async function generateMetadata({
     image: { url: og.src, alt: og.alt[locale] },
   });
 }
+
+/** Icons for the "why us" pillars, by position (the copy is edited in the admin). */
+const PILLAR_ICONS = [Droplets, Layers, ShieldCheck, Award];
 
 export default async function HomePage({
   params,
@@ -108,7 +113,6 @@ export default async function HomePage({
             <Reveal className="lg:col-span-5">
               <Eyebrow>{home.about.eyebrow[locale]}</Eyebrow>
               <H2 className="mt-6 max-w-[14ch]">{home.about.title[locale]}</H2>
-              <span aria-hidden className="mt-8 block h-0.5 w-16 bg-gold" />
             </Reveal>
             <Reveal delay={0.05} className="lg:col-span-7 lg:pt-2">
               <p className="font-text text-[1.25rem] leading-[2] text-fg">
@@ -127,16 +131,21 @@ export default async function HomePage({
             <H2 className="mt-6">{home.why.title[locale]}</H2>
           </div>
           <RevealGroup className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-xl)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {home.why.pillars.map((p) => (
+            {home.why.pillars.map((p, i) => {
+              const Icon = PILLAR_ICONS[i % PILLAR_ICONS.length];
+              return (
               <Reveal
                 key={p.title[locale]}
                 as="div"
                 className="group/cell relative bg-surface p-8 transition-[background-color,box-shadow] duration-300 hover:z-10 hover:bg-bg-blue/40 hover:shadow-[var(--shadow-md)] lg:p-9"
               >
+                {/* Drop-shaped tile: the brand mark's droplet, tip up. */}
                 <span
                   aria-hidden
-                  className="block size-2 rounded-full rounded-tr-none bg-gold transition-transform duration-300 group-hover/cell:scale-150"
-                />
+                  className="grid size-14 rotate-45 place-items-center rounded-full rounded-tl-none bg-bg-blue text-primary dark:bg-white/10 transition-colors duration-300 group-hover/cell:bg-naqi-blue group-hover/cell:text-white"
+                >
+                  <Icon className="size-6 -rotate-45" strokeWidth={1.75} />
+                </span>
                 <H3 className="mt-6 transition-colors duration-300 group-hover/cell:text-primary">
                   {p.title[locale]}
                 </H3>
@@ -144,7 +153,8 @@ export default async function HomePage({
                   {p.description[locale]}
                 </p>
               </Reveal>
-            ))}
+              );
+            })}
           </RevealGroup>
         </Container>
       </Section>
@@ -232,7 +242,6 @@ export default async function HomePage({
                   image={featuredProject.heroImage ? undefined : "featuredProject"}
                   locale={locale}
                   ratio="21/9"
-                  signature
                   sizes="(max-width: 1320px) 100vw, 1320px"
                   className="shadow-[var(--shadow-lg)] transition-transform duration-500 group-hover:scale-[1.005]"
                 />
@@ -242,7 +251,6 @@ export default async function HomePage({
                 image="featuredProject"
                 locale={locale}
                 ratio="21/9"
-                signature
                 sizes="(max-width: 1320px) 100vw, 1320px"
                 className="shadow-[var(--shadow-lg)]"
               />
@@ -266,7 +274,6 @@ export default async function HomePage({
                 className="relative border-t border-border pt-7"
               >
                 <span aria-hidden className="absolute inset-x-0 -top-px h-px bg-border-strong" />
-                <span aria-hidden className="absolute -top-px start-0 h-0.5 w-12 bg-gold" />
                 <span className="font-display text-4xl font-extrabold text-gold">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -344,9 +351,13 @@ export default async function HomePage({
       </Section>
 
       {/* ---------------- STATISTICS ---------------- */}
+      <WaterSurface
+        className="-mb-px h-[60px] bg-bg-subtle sm:h-[90px]"
+        colors={["var(--sky)", "var(--naqi-blue)", "var(--navy)"]}
+      />
       <section className="bg-navy text-white">
         <Container>
-          <div className="py-20 lg:py-24">
+          <div className="pb-20 pt-12 lg:pb-24 lg:pt-14">
             <Eyebrow tone="onDark">{home.stats.eyebrow[locale]}</Eyebrow>
             <RevealGroup className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {home.stats.items.map((s) => (
@@ -354,7 +365,6 @@ export default async function HomePage({
                   <div className="font-display text-[clamp(2.75rem,5.5vw,4.25rem)] font-extrabold leading-none text-white">
                     {s.value[locale]}
                   </div>
-                  <div className="mt-5 h-px w-12 bg-gold" />
                   <div className="mt-5 text-[1.05rem] font-medium text-white/85">
                     {s.label[locale]}
                   </div>
@@ -373,6 +383,9 @@ export default async function HomePage({
         locale={locale}
         whatsappText={home.cta.whatsappText[locale]}
       />
+
+      {/* ---------------- LATEST ARTICLES (only when some exist) ---------------- */}
+      <LatestPosts locale={locale} />
 
       {/* ---------------- FOUNDER (directly above footer) ---------------- */}
       <FounderSection locale={locale} />
