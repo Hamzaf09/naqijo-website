@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { mapMedia } from "@/lib/payload/map";
 import { getWriter, SignIn } from "../staff";
+import { allProducts } from "./data";
+import { RowActions } from "./RowActions";
 
 export const metadata = { title: "منتجات نقي الرابية" };
 export const dynamic = "force-dynamic";
@@ -11,16 +13,7 @@ export default async function ProductsPage() {
   const { payload, user, signedIn } = await getWriter();
   if (!user) return <SignIn signedIn={signedIn} what="products" />;
 
-  const { docs } = await payload.find({
-    collection: "products",
-    locale: "ar",
-    draft: true,
-    sort: "order",
-    limit: 500,
-    depth: 1,
-    user,
-    overrideAccess: false,
-  });
+  const docs = await allProducts(payload, user, 1);
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
@@ -37,17 +30,18 @@ export default async function ProductsPage() {
         <Plus className="size-6" aria-hidden />
         أضف منتجاً جديداً
       </Link>
-      <p className="mt-6 text-lg text-fg-muted">لتغيير السعر أو الصورة، اضغط على المنتج.</p>
+      <p className="mt-6 text-lg text-fg-muted">اضغط على المنتج لتغيير السعر أو الصورة. ترتيب المنتجات هنا هو نفسه في الموقع.</p>
 
       <ul className="mt-4 space-y-3">
-        {docs.map((d) => {
+        {docs.map((d, i) => {
           const image = mapMedia(d.mainImage);
+          const live = d._status === "published";
           const amount = d.pricing?.amount;
           return (
-            <li key={d.id}>
+            <li key={d.id} className="rounded-2xl border border-border bg-surface p-3">
               <Link
                 href={`/write/products/${d.id}`}
-                className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-3 hover:border-naqi-blue"
+                className="flex items-center gap-4 hover:text-naqi-blue"
               >
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- small staff-only thumbnail
@@ -63,12 +57,20 @@ export default async function ProductsPage() {
                         ? `${amount.toLocaleString("en-US")} ${d.pricing?.currency === "USD" ? "دولار" : "دينار"}`
                         : "بدون سعر"}
                     </span>
-                    {d._status === "published" ? null : (
-                      <span className="font-semibold text-gold-deep">غير منشور</span>
-                    )}
+                    <span className={`font-semibold ${live ? "text-success" : "text-gold-deep"}`}>
+                      {live ? "ظاهر في الموقع" : "مخفي"}
+                    </span>
                   </span>
                 </span>
               </Link>
+              <RowActions
+                id={Number(d.id)}
+                name={d.name || "بدون اسم"}
+                live={live}
+                first={i === 0}
+                last={i === docs.length - 1}
+                ready={Boolean(d.name && d.mainImage && d.category && d.shortDescription)}
+              />
             </li>
           );
         })}

@@ -21,14 +21,14 @@ export const smallButton =
   "inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-border-strong bg-surface px-4 font-semibold hover:border-naqi-blue";
 
 /** Error text for the writer; what they typed always stays on the page. */
-async function check(res: Response): Promise<Response> {
+export async function checkResponse(res: Response): Promise<Response> {
   if (res.ok) return res;
   if (res.status === 401 || res.status === 403) {
     throw new Error("انتهى تسجيل الدخول. سجّل الدخول من نافذة أخرى ثم اضغط الزر مرة ثانية، وما كتبته باقٍ هنا.");
   }
   throw new Error("لم يتم الحفظ. تأكد من الإنترنت وجرّب مرة ثانية، وما كتبته باقٍ هنا.");
 }
-const messageOf = (e: unknown) =>
+export const messageOf = (e: unknown) =>
   e instanceof TypeError ? "لا يوجد اتصال بالإنترنت. ما كتبته باقٍ هنا." : (e as Error).message;
 
 /** Largest file sent as is; the host refuses request bodies over 4.5 MB. */
@@ -74,7 +74,7 @@ async function uploadPhoto(file: File, name: string, alt: string): Promise<Photo
   const data = new FormData();
   data.append("file", blob, `${name}-${Date.now()}.${blob.type.split("/")[1].replace("jpeg", "jpg")}`);
   data.append("_payload", JSON.stringify({ alt }));
-  const res = await check(await fetch("/api/media?locale=ar", { method: "POST", body: data }));
+  const res = await checkResponse(await fetch("/api/media?locale=ar", { method: "POST", body: data }));
   const { doc } = await res.json();
   return { id: Number(doc.id), url: String(doc.url) };
 }
@@ -131,7 +131,7 @@ export function useStaffDoc(opts: {
     try {
       // `draft=true` keeps a live document as it is; hiding must change the live one.
       const query = `locale=ar&depth=0${action === "draft" ? "&draft=true" : ""}`;
-      const res = await check(
+      const res = await checkResponse(
         await fetch(id ? `/api/${collection}/${id}?${query}` : `/api/${collection}?${query}`, {
           method: id ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -163,7 +163,7 @@ export function useStaffDoc(opts: {
   const remove = async () => {
     setBusy("delete");
     try {
-      await check(await fetch(`/api/${collection}/${id}`, { method: "DELETE" }));
+      await checkResponse(await fetch(`/api/${collection}/${id}`, { method: "DELETE" }));
       dirty.current = false;
       window.location.assign(listHref);
     } catch (e) {
@@ -243,7 +243,7 @@ export function EditorFrame({ doc, words, title, livePath, canDelete, onSave, ch
         {id && (published || canDelete) ? (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-5">
             {published ? (
-              <button type="button" disabled={busy !== null} onClick={() => onSave("hide")} className="min-h-12 font-medium text-fg-muted">
+              <button type="button" disabled={busy !== null} onClick={() => onSave("hide")} className={smallButton}>
                 {words.hide}
               </button>
             ) : null}

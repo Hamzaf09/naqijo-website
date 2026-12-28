@@ -35,6 +35,9 @@ import {
  * resurrects it).
  */
 
+/** Manual order; products sharing a number (new ones start at 0) show newest first. */
+export const PRODUCT_SORT = ["order", "-createdAt"];
+
 const PUBLISHED = { _status: { equals: "published" } } as const;
 
 type MaybeLocalized = Partial<Record<string, string>> | string | null | undefined;
@@ -238,7 +241,7 @@ export async function getAllProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: PUBLISHED,
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 200,
         depth: 2,
       });
@@ -305,7 +308,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: { and: [{ showOnHomepage: { equals: true } }, PUBLISHED] },
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 24,
         depth: 2,
       });
@@ -315,7 +318,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: { and: [{ featured: { equals: true } }, PUBLISHED] },
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 24,
         depth: 2,
       });
