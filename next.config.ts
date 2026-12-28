@@ -104,6 +104,9 @@ const nextConfig: NextConfig = {
       { source: "/:locale(ar|en)/testimonial", destination: "/:locale", permanent: true },
       { source: "/:locale(ar|en)/product/:rest*", destination: "/:locale/products", permanent: true },
       { source: "/product/:rest*", destination: "/ar/products", permanent: true },
+      // People type /ar/admin; the admin has no language in its address.
+      { source: "/:locale(ar|en)/admin", destination: "/admin", permanent: false },
+      { source: "/:locale(ar|en)/admin/:rest+", destination: "/admin/:rest+", permanent: false },
       { source: "/testimonial", destination: "/ar", permanent: true },
     ];
   },
