@@ -31,7 +31,6 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
           : null,
         blocks: contentToBlocks(doc.content),
         published: doc._status === "published",
-        path: `/ar/${doc.kind === "guide" ? "guides" : "blog"}/${doc.slug}`,
       }}
     />
   );

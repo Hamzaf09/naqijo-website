@@ -82,3 +82,23 @@ export function autoExcerpt(blocks: ArticleBlock[], max = 160): string {
   const cut = text.slice(0, max);
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 1)).replace(/[،,.:؛]+$/, "")}…`;
 }
+
+/** Stored rich text as plain text, or null when that would lose headings, images or formatting. */
+export function contentToText(content: unknown): string | null {
+  const blocks = contentToBlocks(content);
+  if (!blocks || blocks.some((b) => b.type !== "text")) return null;
+  return blocks.map((b) => (b.type === "text" ? b.text : "")).join("\n\n");
+}
+
+/**
+ * A price as people type it: Arabic or Latin digits, "1,250" or "12٫5".
+ * null = no price, undefined = not a price.
+ */
+export function parsePrice(input: string): number | null | undefined {
+  const s = input
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/٫/g, ".")
+    .replace(/[\s٬]|,(?=\d{3}(\D|$))/g, "");
+  if (!s) return null;
+  return /^\d+(\.\d{1,3})?$/.test(s) && Number(s) > 0 ? Number(s) : undefined;
+}

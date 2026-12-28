@@ -19,7 +19,7 @@ const CONTENT = [
 
 const QUICK_ACTIONS = [
   { href: "/write/new", ar: "اكتب مقالة", en: "Write an article" },
-  { href: "/admin/collections/products/create", ar: "أضف منتجاً", en: "Add a product" },
+  { href: "/write/products/new", ar: "أضف منتجاً", en: "Add a product" },
   { href: "/admin/collections/projects/create", ar: "أضف مشروعاً", en: "Add a project" },
   { href: "/admin/collections/testimonials/create", ar: "أضف رأي عميل", en: "Add a testimonial" },
 ] as const;
@@ -34,10 +34,10 @@ type RecentDoc = {
   updatedAt: string;
 };
 
-/* Articles open in the simple writing page; everything else in the admin forms. */
-const listHref = (slug: string) => (slug === "posts" ? "/write" : `/admin/collections/${slug}`);
-const docHref = (d: RecentDoc) =>
-  d.collection === "posts" ? `/write/${d.id}` : `/admin/collections/${d.collection}/${d.id}`;
+/* Articles and products open in the simple staff pages; everything else in the admin forms. */
+const SIMPLE: Record<string, string> = { posts: "/write", products: "/write/products" };
+const listHref = (slug: string) => SIMPLE[slug] ?? `/admin/collections/${slug}`;
+const docHref = (d: RecentDoc) => `${listHref(d.collection)}/${d.id}`;
 
 const titleOf = (doc: Record<string, unknown>): string => {
   for (const key of ["name", "title", "customerName", "question", "filename"]) {
