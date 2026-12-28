@@ -14,6 +14,9 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { getSettings } from "@/data/settings";
+import { QuestionList } from "@/components/site/question-list";
+import { RelatedGuides } from "@/components/site/related-guides";
+import { ammanQuestions, systemTable } from "@/content/local-questions";
 
 export const revalidate = 300;
 
@@ -26,14 +29,14 @@ export async function generateMetadata({
   const locale = requireLocale(requestedLocale);
   const meta = {
     ar: {
-      title: "فلاتر مياه عمّان — تنقية ومعالجة المياه",
+      title: "فلاتر مياه في عمّان: بيع وتركيب وصيانة",
       description:
-        "نقي الرابية للمياه والطاقة في عمّان: فلاتر مياه، أنظمة تناضح عكسي RO، فلترة مركزية، ومعالجة عسر المياه (سوفتنر) للمنازل والشركات. استشارة وفحص مجاني.",
+        "شركة فلاتر مياه في عمّان، خلدا: فلاتر شرب وأنظمة RO وفلاتر مركزية وسوفتنر، مع التركيب والصيانة. احجز فحص مياه مجانياً أو اتصل 0792900008.",
     },
     en: {
-      title: "Water Filters in Amman — Purification & Treatment",
+      title: "Water Filters in Amman: Supply, Install & Service",
       description:
-        "Naqi Al Rabia in Amman: water filters, reverse-osmosis (RO) systems, central filtration and water softening for homes and businesses. Free consultation.",
+        "Water filter company in Khalda, Amman: drinking filters, RO systems, whole-home filters and softeners, installed and maintained. Book a free water test.",
     },
   }[locale];
   return pageMetadata({ locale, path: "/water-filters-amman", title: meta.title, description: meta.description });
@@ -75,6 +78,8 @@ export default async function WaterFiltersAmmanPage({
     ],
   }[locale];
 
+  const table = systemTable[locale];
+
   return (
     <>
       <JsonLd data={breadcrumbLd} />
@@ -87,7 +92,7 @@ export default async function WaterFiltersAmmanPage({
 
       <PageHero
         eyebrow={locale === "ar" ? "خدماتنا في عمّان" : "Serving Amman"}
-        title={locale === "ar" ? "فلاتر وتنقية ومعالجة المياه في عمّان" : "Water filters, purification & treatment in Amman"}
+        title={locale === "ar" ? "فلاتر مياه في عمّان: بيع وتركيب وصيانة" : "Water filters in Amman: supply, installation and service"}
         lead={
           locale === "ar"
             ? "نقي الرابية للمياه والطاقة، ومقرّها في عمّان منذ 2005، تصمّم حلول تنقية ومعالجة المياه للمنازل والشركات — بفحصٍ هندسي أولاً، ثم التوصية بالحل الأنسب."
@@ -188,6 +193,48 @@ export default async function WaterFiltersAmmanPage({
                 <GoogleLocalLinks locale={locale} className="mt-6" />
               </Reveal>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="bg-bg-subtle">
+        <Container>
+          <H2 id="systems-table">{table.caption}</H2>
+          <div className="mt-10 overflow-x-auto rounded-[var(--radius-xl)] border border-border bg-surface" role="region" aria-labelledby="systems-table" tabIndex={0}>
+            <table className="w-full min-w-[42rem] text-start text-[1.05rem]">
+              <thead>
+                <tr className="border-b border-border">
+                  {table.head.map((h) => (
+                    <th key={h} scope="col" className="p-5 text-start font-display font-bold text-fg">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map(([name, ...cells]) => (
+                  <tr key={name} className="border-b border-border last:border-0">
+                    <th scope="row" className="p-5 text-start font-medium text-fg">{name}</th>
+                    {cells.map((cell) => (
+                      <td key={cell} className="p-5 text-fg-muted">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <QuestionList
+            title={locale === "ar" ? "أسئلة عن فلاتر المياه في عمّان" : "Questions about water filters in Amman"}
+            items={ammanQuestions[locale]}
+          />
+          <div className="mt-14">
+            <RelatedGuides
+              slugs={["water-filter-cost-jordan", "tds-in-drinking-water", "ro-water-waste", "choosing-a-water-filter"]}
+              locale={locale}
+            />
           </div>
         </Container>
       </Section>

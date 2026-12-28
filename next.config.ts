@@ -88,7 +88,18 @@ const nextConfig: NextConfig = {
   },
   // Addresses from the previous website that Google still knows about.
   async redirects() {
+    // Browsers get a temporary redirect to their language from the proxy. A
+    // crawler sends no Accept-Language; it needs a permanent one, or it keeps
+    // the old language-less address in its index.
+    const crawler = { missing: [{ type: "header" as const, key: "accept-language" }], permanent: true };
     return [
+      { source: "/", destination: "/ar", ...crawler },
+      {
+        source:
+          "/:section(about|blog|commercial-water-treatment|consultation|contact|faq|guides|maintenance|privacy|products|projects|services|terms|water-filters-amman)/:rest*",
+        destination: "/ar/:section/:rest*",
+        ...crawler,
+      },
       { source: "/:locale(ar|en)/service", destination: "/:locale/services", permanent: true },
       { source: "/service", destination: "/ar/services", permanent: true },
       { source: "/:locale(ar|en)/testimonial", destination: "/:locale", permanent: true },

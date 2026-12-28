@@ -4,7 +4,7 @@ import { getServerURL } from "@/lib/env";
 import { getProductCategories, getProductSlugs } from "@/data/products";
 import { getServiceSlugs } from "@/data/services";
 import { getProjectSlugs } from "@/data/projects";
-import { getGuideSlugs } from "@/data/guides";
+import { getAllGuides, getGuideSlugs } from "@/data/guides";
 import { getPosts, type Post } from "@/data/posts";
 import { categoryContent } from "@/content/product-categories";
 
@@ -28,7 +28,6 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getServerURL();
-  const now = new Date();
 
   // Slugs come from the CMS; fall back to empty lists so a build with an
   // unreachable/empty DB still produces a valid sitemap of the static routes.
@@ -57,6 +56,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...guideSlugs.map((s) => `/guides/${s}`),
   ];
 
+  // Dates only where the real one is known: a sitemap that says "changed today"
+  // on every visit teaches search engines to ignore its dates.
+  const changed = new Map((await getAllGuides()).map((g) => [`/guides/${g.slug}`, g.dateModified]));
+
   const urls: MetadataRoute.Sitemap = [];
   for (const path of paths) {
     const languages = {
@@ -66,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of routing.locales) {
       urls.push({
         url: `${base}/${locale}${path}`,
-        lastModified: now,
+        ...(changed.has(path) ? { lastModified: changed.get(path) } : {}),
         alternates: { languages },
       });
     }

@@ -83,12 +83,12 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale);
   const c = content[locale];
 
-  // FAQ manager (CMS collection) drives the list; static copy is the fallback.
+  // FAQ manager (CMS collection) comes first.
   const cmsFaqs = await getFaqs();
-  const items =
-    cmsFaqs.length > 0
-      ? cmsFaqs.map((f) => ({ q: f.question[locale], a: f.answer[locale] }))
-      : c.items;
+  // The built-in answers the CMS list does not cover yet are kept after it.
+  const managed = cmsFaqs.map((f) => ({ q: f.question[locale], a: f.answer[locale] }));
+  const asked = new Set(managed.map((i) => i.q.trim()));
+  const items = [...managed, ...c.items.filter((i) => !asked.has(i.q.trim()))];
 
   return (
     <>

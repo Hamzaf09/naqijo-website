@@ -86,6 +86,7 @@ export default async function GuideDetailPage({
     datePublished: g.datePublished,
     dateModified: g.dateModified,
     image: approvedImages[g.image].src,
+    ...(g.sources ? { citation: g.sources.map((s) => s.url) } : {}),
   });
   const breadcrumbLd = breadcrumbSchema(
     [
@@ -169,6 +170,21 @@ export default async function GuideDetailPage({
                     </details>
                   ))}
                 </div>
+              </div>
+            ) : null}
+
+            {g.sources && g.sources.length > 0 ? (
+              <div className="mt-14">
+                <Eyebrow>{locale === "ar" ? "المصادر" : "Sources"}</Eyebrow>
+                <ul className="mt-5 space-y-3">
+                  {g.sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:text-[var(--primary-hover)]">
+                        {s.label[locale]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : null}
 

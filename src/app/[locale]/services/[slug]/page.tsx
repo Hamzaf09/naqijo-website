@@ -14,6 +14,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { CtaBand } from "@/components/site/cta-band";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { serviceTitles } from "@/content/local-questions";
 import { getServiceBySlug, getServiceSlugs } from "@/data/services";
 
 export const dynamicParams = true;
@@ -38,7 +39,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: `/services/${slug}`,
-    title: s.headline[locale],
+    title: serviceTitles[slug]?.[locale] ?? s.name[locale],
     description: s.shortDescription[locale],
     ...(s.heroImage?.src
       ? { image: { url: s.heroImage.src, alt: s.heroImage.alt[locale] } }

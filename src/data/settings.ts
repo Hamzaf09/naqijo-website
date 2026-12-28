@@ -66,8 +66,8 @@ export async function getSettings(): Promise<SiteSettings> {
     copyright: doc.copyright ? L(doc.copyright) : { ar: "", en: "" },
     footerTagline: doc.footerTagline ? L(doc.footerTagline) : { ar: "", en: "" },
     social: {
-      facebook: doc.facebook || "",
-      instagram: doc.instagram || "",
+      facebook: doc.facebook || siteConfig.social.facebook,
+      instagram: doc.instagram || siteConfig.social.instagram,
       youtube: doc.youtube || "",
       linkedin: doc.linkedin || "",
       twitter: doc.twitter || "",

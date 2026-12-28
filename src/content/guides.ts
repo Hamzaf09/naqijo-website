@@ -43,6 +43,8 @@ export interface Guide {
   sections: GuideSection[];
   faqs?: GuideFaq[];
   related: GuideRelatedLink[];
+  /** Where the figures in the guide come from; shown at the end of it. */
+  sources?: { label: L; url: string }[];
 }
 
 const AUTHORED = "2026-09-08";
@@ -592,6 +594,243 @@ export const guides: Guide[] = [
       { href: "/products/category/filter-cartridges", label: { ar: "شمعات الفلاتر وقطع الغيار", en: "Filter cartridges & parts" } },
       { href: "/products/category/drinking-water", label: { ar: "أنظمة مياه الشرب", en: "Drinking-water systems" } },
       { href: "/consultation", label: { ar: "استشارة هندسية مجانية", en: "Free engineering consultation" } },
+    ],
+  },
+  {
+    slug: "water-filter-cost-jordan",
+    image: "underSinkSystem",
+    datePublished: "2026-12-28",
+    dateModified: "2026-12-28",
+    title: {
+      ar: "كم سعر فلتر المياه في الأردن؟ وما الذي يحدد السعر",
+      en: "How Much Does a Water Filter Cost in Jordan?",
+    },
+    metaTitle: { ar: "كم سعر فلتر المياه في الأردن؟" },
+    description: {
+      ar: "يحدد سعر فلتر المياه خمسة أشياء: نوع النظام، وسعته، ومراحله، والتركيب، وتكلفة الشمعات كل سنة. اعرف ما تسأل عنه قبل أن تقارن الأسعار.",
+      en: "Five things set the price of a water filter: system type, capacity, stages, installation and yearly cartridges. Here is what to ask before comparing.",
+    },
+    sections: [
+      {
+        heading: { ar: "ما الذي يحدد سعر الفلتر؟", en: "What sets the price?" },
+        body: [
+          {
+            ar: "لا يوجد سعر واحد لفلتر المياه، لأن كلمة «فلتر» تشمل أنظمة مختلفة تماماً. هذه هي العوامل التي تغيّر السعر:",
+            en: "There is no single price for a water filter, because the word covers very different systems. These are the factors that change the price:",
+          },
+        ],
+        bullets: [
+          { ar: "نوع النظام: فلتر شرب تحت المجلى، أو نظام RO، أو فلتر مركزي للبيت كله، أو سوفتنر للكلس.", en: "System type: under-sink drinking filter, RO system, whole-home filter, or softener for limescale." },
+          { ar: "السعة: عدد أفراد البيت وكمية المياه المطلوبة يومياً.", en: "Capacity: how many people live in the home and how much water they need each day." },
+          { ar: "المراحل والمكوّنات: وجود غشاء RO أو خزان أو مضخة أو تعقيم بالأشعة فوق البنفسجية.", en: "Stages and parts: an RO membrane, a tank, a pump or UV treatment." },
+          { ar: "التركيب: مكان الجهاز والتمديدات التي يحتاجها.", en: "Installation: where the unit goes and the plumbing it needs." },
+          { ar: "الضمان والصيانة: مدة الكفالة وما الذي تشمله.", en: "Warranty and service: how long the cover lasts and what it includes." },
+        ],
+      },
+      {
+        heading: { ar: "احسب التكلفة السنوية، لا سعر الشراء فقط", en: "Count the yearly cost, not only the purchase price" },
+        body: [
+          {
+            ar: "كل فلتر يحتاج إلى تغيير شمعات، ونظام RO يحتاج أيضاً إلى تغيير الغشاء. قد يكون الجهاز الأرخص عند الشراء أغلى بعد سنتين إذا كانت شمعاته غالية أو غير متوفرة. اطلب سعر الشمعات وموعد تغييرها قبل أن تشتري.",
+            en: "Every filter needs new cartridges, and an RO system also needs a new membrane from time to time. The cheapest unit to buy can cost more after two years if its cartridges are expensive or hard to find. Ask for cartridge prices and change dates before you buy.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "أسئلة تطرحها على أي شركة", en: "Questions to ask any company" },
+        body: [{ ar: "استخدم هذه الأسئلة لتقارن العروض بعدل:", en: "Use these questions to compare offers fairly:" }],
+        bullets: [
+          { ar: "هل السعر يشمل التركيب والتمديدات؟", en: "Does the price include installation and plumbing?" },
+          { ar: "كم تكلفة الشمعات في السنة؟ وهل هي متوفرة دائماً؟", en: "What do cartridges cost per year, and are they always in stock?" },
+          { ar: "ما مدة الضمان؟ وما الذي لا يشمله؟", en: "How long is the warranty, and what does it exclude?" },
+          { ar: "هل فحصتم المياه قبل اقتراح هذا النظام؟", en: "Did you test the water before suggesting this system?" },
+        ],
+      },
+      {
+        heading: { ar: "كيف تحصل على سعر دقيق؟", en: "How do you get an exact price?" },
+        body: [
+          {
+            ar: "ابدأ بفحص المياه. نتيجة الفحص تبيّن إن كنت تحتاج إلى RO أو سوفتنر أو فلتر أبسط، فلا تدفع ثمن مراحل لا تحتاجها. تقدّم نقي الرابية الفحص والاستشارة مجاناً في عمّان، ثم تعطيك سعراً واضحاً للنظام المناسب.",
+            en: "Start with a water test. The result shows whether you need RO, a softener or something simpler, so you do not pay for stages you do not need. Naqi Al Rabia offers the test and consultation free in Amman, then gives you a clear price for the right system.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: { ar: "هل الفلتر الأغلى أفضل؟", en: "Is a more expensive filter better?" },
+        a: {
+          ar: "ليس دائماً. الأفضل هو النظام الذي يعالج مشكلة مياهك فعلاً. مراحل إضافية لا تحتاجها تزيد السعر وتكلفة الصيانة فقط.",
+          en: "Not always. The best system is the one that treats the problem your water really has. Extra stages you do not need only add to the price and the upkeep.",
+        },
+      },
+      {
+        q: { ar: "كم تكلفة تغيير شمعات الفلتر؟", en: "How much does it cost to change the cartridges?" },
+        a: {
+          ar: "تعتمد على نوع الجهاز وعدد الشمعات التي حان وقت تغييرها. أرسل صورة الفلتر على واتساب 0792900008 لتعرف السعر.",
+          en: "It depends on the unit and how many cartridges are due. Send a photo of your filter on WhatsApp, +962 79 290 0008, to get a price.",
+        },
+      },
+    ],
+    related: [
+      { href: "/consultation", label: { ar: "احجز فحصاً مجانياً", en: "Book a free test" } },
+      { href: "/products", label: { ar: "كل المنتجات", en: "All products" } },
+      { href: "/water-filters-amman", label: { ar: "فلاتر مياه في عمّان", en: "Water filters in Amman" } },
+    ],
+  },
+  {
+    slug: "tds-in-drinking-water",
+    image: "crystalWater",
+    datePublished: "2026-12-28",
+    dateModified: "2026-12-28",
+    title: {
+      ar: "ما هو TDS في مياه الشرب؟ وكم الرقم المناسب",
+      en: "What Is TDS in Drinking Water, and What Number Is Good?",
+    },
+    metaTitle: { ar: "ما هو TDS في مياه الشرب؟ وكم الرقم المناسب", en: "TDS in Drinking Water: What Number Is Good?" },
+    description: {
+      ar: "TDS هو مجموع الأملاح والمعادن الذائبة في الماء. تقول منظمة الصحة العالمية إن طعم الماء يكون جيداً عادةً تحت 600 ملغم لكل لتر.",
+      en: "TDS is the total of salts and minerals dissolved in water. The World Health Organization says taste is generally good below about 600 mg/l.",
+    },
+    sections: [
+      {
+        heading: { ar: "ماذا يعني رقم TDS؟", en: "What does the TDS number mean?" },
+        body: [
+          {
+            ar: "TDS اختصار لـ Total Dissolved Solids، أي مجموع المواد الصلبة الذائبة، مثل الكالسيوم والمغنيسيوم والصوديوم. يُقاس بالملغم لكل لتر، ويظهر على الأجهزة الصغيرة بوحدة ppm. الرقمان متقاربان في مياه الشرب.",
+            en: "TDS stands for total dissolved solids: minerals and salts such as calcium, magnesium and sodium. It is measured in milligrams per litre, and pocket meters show it as ppm. For drinking water the two numbers are practically the same.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "كم الرقم المناسب لمياه الشرب؟", en: "What is a good TDS for drinking water?" },
+        body: [
+          {
+            ar: "بحسب منظمة الصحة العالمية، يُعد طعم الماء جيداً عموماً عندما يكون TDS أقل من نحو 600 ملغم لكل لتر، ويصبح غير مستساغ بشكل واضح ومتزايد فوق نحو 1000. هذه أرقام تخص الطعم. لم تضع المنظمة حداً صحياً لرقم TDS نفسه.",
+            en: "According to the World Health Organization, water generally tastes good when TDS is below about 600 mg/l, and becomes significantly and increasingly unpalatable above about 1000. These figures are about taste. WHO has not set a health-based limit for TDS itself.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "ما الذي لا يخبرك به جهاز TDS؟", en: "What does a TDS meter not tell you?" },
+        body: [
+          {
+            ar: "الجهاز يعطيك مجموع الأملاح فقط. لا يحدد نوعها، ولا يكشف البكتيريا أو الكلور أو الرواسب. رقم منخفض لا يعني وحده أن الماء آمن، ورقم مرتفع لا يعني وحده أنه ضار. لذلك يحتاج القرار إلى فحص أوسع.",
+            en: "The meter gives only the total. It does not identify the salts, and it does not detect bacteria, chlorine or sediment. A low number alone does not mean water is safe, and a high number alone does not mean it is harmful. A decision needs a wider test.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "كيف تخفض TDS في البيت؟", en: "How do you lower TDS at home?" },
+        body: [
+          {
+            ar: "نظام التناضح العكسي (RO) هو الخيار المنزلي الشائع لتقليل الأملاح الذائبة، لأن غشاءه يحجز معظمها. فلاتر الرواسب والكربون تحسّن الصفاء والطعم والرائحة، لكنها لا تخفض TDS بشكل ملحوظ. والسوفتنر يستبدل معادن الكلس بالصوديوم، فلا يخفض الرقم أيضاً.",
+            en: "A reverse-osmosis (RO) system is the common home option for reducing dissolved salts, because its membrane holds most of them back. Sediment and carbon filters improve clarity, taste and smell, but do not lower TDS noticeably. A softener swaps hardness minerals for sodium, so it does not lower the number either.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: { ar: "هل ارتفاع TDS يسبب الكلس؟", en: "Does high TDS cause limescale?" },
+        a: {
+          ar: "الكلس سببه عسر الماء، أي الكالسيوم والمغنيسيوم، وهما جزء من TDS. تذكر منظمة الصحة العالمية أن العسر فوق نحو 200 ملغم لكل لتر قد يسبب ترسّبات في الأنابيب والخزانات. لذلك يُقاس العسر وحده عند اختيار السوفتنر.",
+          en: "Limescale comes from hardness, meaning calcium and magnesium, which are part of TDS. WHO notes that hardness above about 200 mg/l may cause scale in pipes and tanks. That is why hardness is measured separately when choosing a softener.",
+        },
+      },
+      {
+        q: { ar: "كيف أعرف TDS في مياه بيتي؟", en: "How do I find the TDS of my water?" },
+        a: {
+          ar: "بجهاز قياس صغير أو ضمن فحص مياه كامل. تقدّم نقي الرابية فحصاً مجانياً لجودة المياه في عمّان ضمن الاستشارة.",
+          en: "With a small meter, or as part of a full water test. Naqi Al Rabia offers a free water-quality test in Amman as part of the consultation.",
+        },
+      },
+    ],
+    sources: [
+      {
+        label: { ar: "منظمة الصحة العالمية: دليل جودة مياه الشرب، فصل القبول (بالإنجليزية)", en: "World Health Organization: Guidelines for drinking-water quality, acceptability aspects" },
+        url: "https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/dwq-guidelines-4/gdwq_4ed_with_third-addenda_acceptability-aspects.pdf",
+      },
+    ],
+    related: [
+      { href: "/guides/reverse-osmosis-vs-filtration", label: { ar: "الفرق بين RO والفلترة العادية", en: "RO or ordinary filtration?" } },
+      { href: "/guides/hard-water-and-water-softeners", label: { ar: "عسر المياه والسوفتنر", en: "Hard water and softeners" } },
+      { href: "/consultation", label: { ar: "احجز فحصاً مجانياً", en: "Book a free test" } },
+    ],
+  },
+  {
+    slug: "ro-water-waste",
+    image: "luxuryKitchen",
+    datePublished: "2026-12-28",
+    dateModified: "2026-12-28",
+    title: {
+      ar: "هل فلتر RO يهدر الماء؟ وكيف تقلل الهدر",
+      en: "Does an RO Filter Waste Water, and How Can You Cut It?",
+    },
+    metaTitle: { ar: "هل فلتر RO يهدر الماء؟", en: "Does an RO Filter Waste Water?" },
+    description: {
+      ar: "نعم، يصرّف نظام RO جزءاً من الماء. الأنظمة المعتادة تصرّف نحو 5 لترات أو أكثر لكل لتر منقّى، والموفّرة 2.3 لتر أو أقل.",
+      en: "Yes, an RO system drains some water. Typical units drain five litres or more per litre treated; efficient ones drain 2.3 litres or less.",
+    },
+    sections: [
+      {
+        heading: { ar: "لماذا يصرّف نظام RO الماء؟", en: "Why does an RO system drain water?" },
+        body: [
+          {
+            ar: "يمرّ الماء في نظام RO عبر غشاء دقيق. يعبر جزء منه كماء شرب، ويحمل الجزء الباقي الأملاح إلى المجاري. هذا التصريف جزء من طريقة عمل النظام، لأنه يغسل الغشاء ويمنع انسداده.",
+            en: "Water in an RO system meets a very fine membrane. Part of it passes through as drinking water, and the rest carries the salts to the drain. This is how the system works: the drained water rinses the membrane and keeps it from clogging.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "كم يهدر فعلاً؟", en: "How much does it really waste?" },
+        body: [
+          {
+            ar: "تقول وكالة حماية البيئة الأمريكية (EPA) إن نظام RO المنزلي المعتاد يصرّف خمسة أضعاف كمية الماء المنقّى أو أكثر، وإن بعض الأنظمة الضعيفة تصل إلى عشرة أضعاف. أما الأنظمة الحاصلة على علامة WaterSense فتصرّف 2.3 لتر أو أقل لكل لتر منقّى.",
+            en: "The US Environmental Protection Agency (EPA) says a typical home RO system drains five times the treated water or more, and some inefficient units reach ten times. Systems with its WaterSense label drain 2.3 litres or less for every litre treated.",
+          },
+        ],
+      },
+      {
+        heading: { ar: "كيف تقلل الهدر؟", en: "How do you reduce the waste?" },
+        body: [{ ar: "خطوات عملية تفرق في الاستهلاك:", en: "Practical steps that make a difference:" }],
+        bullets: [
+          { ar: "اسأل عن نسبة التصريف قبل الشراء، وقارن بين الأجهزة على أساسها.", en: "Ask for the drain ratio before you buy, and compare units by it." },
+          { ar: "تأكد من ضغط الماء. الضغط الضعيف يزيد التصريف، وقد يحتاج النظام إلى مضخة.", en: "Check the water pressure. Low pressure increases drainage, and the system may need a pump." },
+          { ar: "غيّر الشمعات والغشاء في وقتها.", en: "Change the cartridges and membrane on time." },
+          { ar: "استخدم ماء RO للشرب والطبخ فقط، لا لغسيل الصحون.", en: "Use RO water for drinking and cooking only, not for washing dishes." },
+          { ar: "افحص النظام إذا بقي صوت التصريف مستمراً، فقد يكون هناك عطل.", en: "Have the system checked if the drain never stops running, as that can mean a fault." },
+        ],
+      },
+      {
+        heading: { ar: "هل تحتاج إلى RO أصلاً؟", en: "Do you need RO at all?" },
+        body: [
+          {
+            ar: "ليس كل بيت يحتاج إلى RO. إذا كانت مشكلتك الطعم أو الرواسب فقط، فقد يكفي فلتر شرب متعدد المراحل لا يصرّف ماء. وإذا أظهر الفحص أملاحاً مرتفعة، فنظام RO هو الأنسب عادةً.",
+            en: "Not every home does. If your only problem is taste or sediment, a multi-stage drinking filter that drains no water may be enough. If a test shows high dissolved salts, RO is usually the better fit.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: { ar: "هل يمكن استخدام ماء التصريف؟", en: "Can the drained water be reused?" },
+        a: {
+          ar: "يمكن جمعه لأعمال مثل مسح الأرضيات أو غسل الساحات. لا تشربه، وانتبه إلى أن أملاحه أعلى، فقد لا يناسب بعض النباتات.",
+          en: "You can collect it for jobs such as mopping floors or washing a yard. Do not drink it, and note that it holds more salt, so it may not suit some plants.",
+        },
+      },
+    ],
+    sources: [
+      {
+        label: { ar: "وكالة حماية البيئة الأمريكية: أنظمة RO المنزلية (بالإنجليزية)", en: "US EPA WaterSense: Point-of-use reverse osmosis systems" },
+        url: "https://www.epa.gov/watersense/point-use-reverse-osmosis-systems",
+      },
+    ],
+    related: [
+      { href: "/products/category/drinking-water", label: { ar: "أنظمة مياه الشرب", en: "Drinking-water systems" } },
+      { href: "/guides/tds-in-drinking-water", label: { ar: "ما هو TDS؟", en: "What is TDS?" } },
+      { href: "/maintenance", label: { ar: "صيانة الفلاتر", en: "Filter maintenance" } },
     ],
   },
 ];
