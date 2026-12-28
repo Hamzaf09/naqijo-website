@@ -5,7 +5,7 @@ import type { AvailabilityKey, ProductPrice } from "@/data/product-types";
 
 /**
  * Centralized Schema.org (JSON-LD) builders. Only verified company facts are
- * used (name, founding year 2005, contact, areas served); nothing invented.
+ * used (name, founding year 2008, contact, areas served); nothing invented.
  * Stable @id anchors let nodes reference each other across pages.
  */
 
@@ -19,8 +19,8 @@ const names: Record<Locale, string> = {
 };
 
 const descriptions: Record<Locale, string> = {
-  ar: "نقي الرابية للمياه والطاقة، تأسست عام 2005، شركة متخصصة في فلترة المياه وتنقيتها ومعالجتها وحلول المياه والطاقة المتكاملة للمنازل والأعمال.",
-  en: "Naqi Al Rabia Water & Energy, founded in 2005, specializes in water filtration, purification, treatment, and integrated water and energy solutions for homes and businesses.",
+  ar: "نقي الرابية للمياه والطاقة، تأسست عام 2008، شركة متخصصة في فلترة المياه وتنقيتها ومعالجتها وحلول المياه والطاقة المتكاملة للمنازل والأعمال.",
+  en: "Naqi Al Rabia Water & Energy, founded in 2008, specializes in water filtration, purification, treatment, and integrated water and energy solutions for homes and businesses.",
 };
 
 // Verified from the company description (operations & branches).
@@ -50,13 +50,13 @@ function postalAddress(locale: Locale) {
   return locale === "ar"
     ? {
         "@type": "PostalAddress",
-        streetAddress: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الأرضي",
+        streetAddress: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني",
         addressLocality: "عمّان",
         addressCountry: "JO",
       }
     : {
         "@type": "PostalAddress",
-        streetAddress: "Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Ground Floor",
+        streetAddress: "Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor",
         addressLocality: "Amman",
         addressCountry: "JO",
       };
@@ -72,7 +72,7 @@ function organizationNode(locale: Locale) {
     logo: absoluteUrl("/icon-512.png"),
     image: absoluteUrl("/icon-512.png"),
     description: descriptions[locale],
-    foundingDate: "2005",
+    foundingDate: "2008",
     founder: { "@type": "Person", name: siteConfig.founder.name[locale] },
     areaServed: AREA_SERVED,
     email: siteConfig.email,

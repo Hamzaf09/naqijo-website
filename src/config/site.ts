@@ -20,12 +20,12 @@ export const siteConfig = {
   phonePrimary: "+962792900008",
   phoneSecondary: "+962793200007",
   address: {
-    ar: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الأرضي، عمّان، الأردن",
-    en: "Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Ground Floor, Amman, Jordan",
+    ar: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن",
+    en: "Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan",
   },
   hours: {
-    ar: "متاحون 7 أيام في الأسبوع",
-    en: "Available 7 Days a Week",
+    ar: "السبت إلى الخميس، 9 صباحاً – 5 مساءً",
+    en: "Saturday to Thursday, 9 am – 5 pm",
   },
   // Position and office hours as shown on the company's Google Maps listing.
   geo: { latitude: 31.9963697, longitude: 35.8376479 },
@@ -42,7 +42,7 @@ export const siteConfig = {
   },
   // Verified proof points (used across trust sections).
   stats: {
-    yearsExperience: 17,
+    yearsExperience: 18,
     customers: 456,
     employees: 53,
     operations: 513,

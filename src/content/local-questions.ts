@@ -14,7 +14,7 @@ export const ammanQuestions: Record<Locale, QuestionItem[]> = {
     },
     {
       q: "أين تقع شركة نقي الرابية؟",
-      a: "في عمّان، خلدا، شارع وصفي التل، مجمع فهد جريصات. الدوام من السبت إلى الخميس، من 9 صباحاً حتى 5 مساءً.",
+      a: "في عمّان، خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني. الدوام من السبت إلى الخميس، من 9 صباحاً حتى 5 مساءً.",
     },
     {
       q: "ما رقم هاتف نقي الرابية؟",
@@ -40,7 +40,7 @@ export const ammanQuestions: Record<Locale, QuestionItem[]> = {
     },
     {
       q: "Where is Naqi Al Rabia located?",
-      a: "In Amman: Fahed Jarissat Complex, Wasfi Al Tal Street, Khalda. Opening hours are Saturday to Thursday, 9 am to 5 pm.",
+      a: "In Amman: Second Floor, Fahed Jarissat Complex, Wasfi Al Tal Street, Khalda. Opening hours are Saturday to Thursday, 9 am to 5 pm.",
     },
     {
       q: "What is Naqi Al Rabia's phone number?",
@@ -74,7 +74,7 @@ export const companyQuestions: Record<Locale, QuestionItem[]> = {
     },
     {
       q: "كيف أتواصل مع نقي الرابية؟",
-      a: "اتصل أو أرسل واتساب إلى 0792900008، أو زر المقر في خلدا، شارع وصفي التل، مجمع فهد جريصات، من السبت إلى الخميس بين 9 صباحاً و5 مساءً.",
+      a: "اتصل أو أرسل واتساب إلى 0792900008، أو زر المقر في خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، من السبت إلى الخميس بين 9 صباحاً و5 مساءً.",
     },
   ],
   en: [
@@ -89,7 +89,7 @@ export const companyQuestions: Record<Locale, QuestionItem[]> = {
     },
     {
       q: "How do I contact Naqi Al Rabia?",
-      a: "Call or WhatsApp +962 79 290 0008, or visit Fahed Jarissat Complex, Wasfi Al Tal Street, Khalda, Amman, Saturday to Thursday, 9 am to 5 pm.",
+      a: "Call or WhatsApp +962 79 290 0008, or visit Second Floor, Fahed Jarissat Complex, Wasfi Al Tal Street, Khalda, Amman, Saturday to Thursday, 9 am to 5 pm.",
     },
   ],
 };
