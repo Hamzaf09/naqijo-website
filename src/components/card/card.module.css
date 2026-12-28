@@ -1,0 +1,197 @@
+.stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1rem;
+  background: #082138;
+}
+.flipper {
+  position: relative;
+  width: min(100%, 24rem);
+  height: min(41rem, calc(100svh - 6.5rem));
+  min-height: 35rem;
+  perspective: 1400px;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  backface-visibility: hidden;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  background: #fff;
+}
+.back {
+  background: #fff;
+  transform: rotateY(-180deg);
+}
+.flipper[data-back="true"] .face {
+  transform: rotateY(180deg);
+}
+.flipper[data-back="true"] .back {
+  transform: rotateY(0);
+}
+
+/* 1. Water fills the card, then settles to its lower part and keeps moving. */
+.water {
+  position: absolute;
+  inset: -70px 0 0;
+  transform: translateY(58%);
+  animation: rise 3.4s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+}
+.surface {
+  height: 70px;
+}
+.depth {
+  height: calc(100% - 69px);
+  margin-top: -1px;
+  background: linear-gradient(#1b75bb, #155e96 25%, #0e3a5c 60%);
+}
+@keyframes rise {
+  0% {
+    transform: translateY(100%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+/* 2. A drop lands and sends out ripples. */
+.drop {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  background: #fff;
+  border-radius: 0 50% 50% 50%;
+  opacity: 0;
+  animation: drop 0.7s 2.9s cubic-bezier(0.55, 0, 0.9, 0.5);
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-340px) rotate(45deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+    transform: translateY(0) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) rotate(45deg) scale(0.2);
+  }
+}
+.ripple {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  margin: -170px;
+  border: 2px solid #a9ceea;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 1.8s 3.5s ease-out;
+}
+.rippleLate {
+  animation-delay: 3.75s;
+}
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.05);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* 3. The logo and QR surface. */
+.front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.25rem 1.5rem 2.5rem;
+}
+.logo {
+  width: min(72%, 250px);
+  height: auto;
+  animation: surface 1.1s 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.qr {
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff;
+  animation: surface 1s 3.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+  }
+}
+
+.details {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 1.75rem 5rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 48px;
+  color: #17242e;
+  border-bottom: 1px solid #e4edf4;
+}
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  margin-top: 1.5rem;
+  border-radius: 14px;
+  background: #faaf40;
+  color: #0e3a5c;
+  font-weight: 700;
+}
+.flip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* The global reduced-motion rule shortens durations but keeps delays. */
+@media (prefers-reduced-motion: reduce) {
+  .water,
+  .logo,
+  .qr {
+    animation: none;
+  }
+  .drop,
+  .ripple {
+    display: none;
+  }
+}

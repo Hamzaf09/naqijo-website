@@ -2,6 +2,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { buildConfig } from "payload";
+import { ar } from "@payloadcms/translations/languages/ar";
+import { en } from "@payloadcms/translations/languages/en";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
@@ -23,6 +25,7 @@ import { Testimonials } from "./collections/Testimonials";
 import { Faqs } from "./collections/Faqs";
 import { Banners } from "./collections/Banners";
 import { Posts } from "./collections/Posts";
+import { ContactRequests } from "./collections/ContactRequests";
 import {
   Conversations,
   Messages,
@@ -37,6 +40,7 @@ import {
   AuditLogs,
   WebhookEvents,
 } from "./collections/assistant";
+import { arabizeCollection, arabizeGlobal } from "./lib/payload/admin-ar";
 import { Settings } from "./globals/Settings";
 import { Homepage } from "./globals/Homepage";
 
@@ -155,6 +159,7 @@ export default buildConfig({
     },
   },
   collections: [
+    ContactRequests,
     Users,
     Media,
     Categories,
@@ -178,8 +183,8 @@ export default buildConfig({
     KnowledgeGaps,
     AuditLogs,
     WebhookEvents,
-  ],
-  globals: [Settings, Homepage],
+  ].map(arabizeCollection),
+  globals: [Settings, Homepage].map(arabizeGlobal),
   localization: {
     locales: [
       { label: "العربية", code: "ar" },
@@ -188,6 +193,8 @@ export default buildConfig({
     defaultLocale: "ar",
     fallback: true,
   },
+  // Admin interface language: Arabic first; each user can switch in their account.
+  i18n: { fallbackLanguage: "ar", supportedLanguages: { ar, en } },
   editor: lexicalEditor(),
   db,
   sharp,

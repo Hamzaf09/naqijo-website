@@ -22,6 +22,8 @@ interface PageMetadataInput {
   image?: OgImageInput;
   images?: OgImageInput[];
   type?: "website" | "article";
+  /** Languages this page exists in, when not both (limits hreflang alternates). */
+  locales?: Locale[];
 }
 
 const ogLocale: Record<Locale, string> = { ar: "ar_JO", en: "en_US" };
@@ -44,6 +46,7 @@ export function pageMetadata({
   image,
   images,
   type = "website",
+  locales = ["ar", "en"],
 }: PageMetadataInput): Metadata {
   const clean = path === "/" ? "" : path.replace(/\/+$/, "");
   const self = `/${locale}${clean}` || `/${locale}`;
@@ -56,9 +59,8 @@ export function pageMetadata({
     alternates: {
       canonical: self,
       languages: {
-        ar: `/ar${clean}`,
-        en: `/en${clean}`,
-        "x-default": `/ar${clean}`,
+        ...Object.fromEntries(locales.map((l) => [l, `/${l}${clean}`])),
+        "x-default": `/${locales[0] ?? locale}${clean}`,
       },
     },
     openGraph: {

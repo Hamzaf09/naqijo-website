@@ -12,8 +12,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { CtaBand } from "@/components/site/cta-band";
 import { LinkArrow } from "@/components/site/link-arrow";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
-import { getAllGuides } from "@/data/guides";
-import { approvedImages } from "@/config/images";
+import { getGuideCards } from "@/data/guides";
 
 export const revalidate = 300;
 
@@ -48,7 +47,7 @@ export default async function GuidesPage({
   const locale = requireLocale(requestedLocale);
   setRequestLocale(locale);
 
-  const guides = await getAllGuides();
+  const guides = await getGuideCards(locale);
   const home = locale === "ar" ? "الرئيسية" : "Home";
   const guidesLabel = locale === "ar" ? "الأدلة" : "Guides";
 
@@ -92,8 +91,8 @@ export default async function GuidesPage({
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-bg-subtle">
                     <Image
-                      src={approvedImages[g.image].src}
-                      alt={g.title[locale]}
+                      src={g.image}
+                      alt={g.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                       priority={i < 3}
@@ -105,10 +104,10 @@ export default async function GuidesPage({
                       {locale === "ar" ? "دليل" : "Guide"}
                     </span>
                     <h2 className="mt-3 font-display text-xl font-bold leading-snug text-fg transition-colors group-hover:text-primary">
-                      {g.title[locale]}
+                      {g.title}
                     </h2>
                     <p className="mt-3 line-clamp-3 flex-1 text-[1.02rem] leading-relaxed text-fg-muted">
-                      {g.description[locale]}
+                      {g.description}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary">
                       {locale === "ar" ? "اقرأ الدليل" : "Read the guide"}

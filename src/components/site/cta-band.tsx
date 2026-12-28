@@ -36,8 +36,8 @@ export async function CtaBand({
 
   return (
     <section className="bg-navy text-white">
-      <div className="mx-auto grid max-w-[1320px] items-stretch gap-0 px-0 lg:grid-cols-[1fr_1.15fr]">
-        <div className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-16 lg:py-28">
+      <div className="grid items-stretch lg:grid-cols-2">
+        <div className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:py-28 lg:pe-16 lg:ps-[max(3rem,calc((100vw-1240px)/2+3rem))]">
           <Eyebrow tone="onDark">{eyebrow}</Eyebrow>
           <h2 className="mt-6 max-w-[16ch] font-display text-[clamp(2.1rem,3.6vw,3.1rem)] font-extrabold leading-[1.08]">
             {title}
@@ -72,7 +72,7 @@ export async function CtaBand({
             locale={locale}
             ratio="auto"
             className="absolute inset-0 h-full w-full rounded-none bg-navy"
-            sizes="(max-width: 1024px) 100vw, 760px"
+            sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>
       </div>

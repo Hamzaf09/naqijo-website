@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { revalidateSite } from "../lib/payload/revalidate";
 import { anyone } from "../access/authenticated";
 import { canWrite } from "../access/roles";
 
@@ -20,6 +21,7 @@ export const Homepage: GlobalConfig = {
   slug: "homepage",
   admin: { group: "Content" },
   access: { read: anyone, update: canWrite },
+  hooks: { afterChange: revalidateSite.afterChange },
   fields: [
     {
       type: "tabs",

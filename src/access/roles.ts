@@ -28,12 +28,12 @@ export const isAdminRole = (user: AnyUser): boolean => {
   return r === "super-admin" || r === "admin";
 };
 
-const isWriterRole = (user: AnyUser): boolean => {
+export const isWriterRole = (user: AnyUser): boolean => {
   const r = roleOf(user);
   return r === "super-admin" || r === "admin" || r === "editor" || r === "content-manager";
 };
 
-const isDeleterRole = (user: AnyUser): boolean => {
+export const isDeleterRole = (user: AnyUser): boolean => {
   const r = roleOf(user);
   return r === "super-admin" || r === "admin" || r === "editor";
 };
@@ -51,9 +51,12 @@ export const canDelete: Access = ({ req }) => isDeleterRole(req.user as AnyUser)
 export const isAdminField: FieldAccess = ({ req }) => isAdminRole(req.user as AnyUser);
 
 /** Users may read/update themselves; admins may manage everyone. */
-export const isAdminOrSelf: Access = ({ req, id }) => {
+export const isAdminOrSelf: Access = ({ req }) => {
+  if (!req.user) return false;
   if (isAdminRole(req.user as AnyUser)) return true;
-  return req.user?.id === id;
+  // A query constraint (not an `id` comparison): `id` is undefined on list and
+  // bulk operations, so comparing it to the user's id is never a safe check.
+  return { id: { equals: req.user.id } };
 };
 
 /** Staff who may read/answer customer conversations (contain customer PII). */

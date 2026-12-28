@@ -19,15 +19,13 @@ interface BrandImageProps {
   ratio?: string;
   sizes?: string;
   priority?: boolean;
-  /** Adds the brand gold "flow" strip beneath the image. */
-  signature?: boolean;
   className?: string;
   imgClassName?: string;
 }
 
 /**
  * Approved photography — or any CMS media — framed to the brand system: rounded
- * corners, cover fit, cloud fallback, optional gold "flow" signature strip.
+ * corners, cover fit, cloud fallback.
  * Pass `media` for CMS-sourced images; otherwise `image` uses the static set.
  */
 export function BrandImage({
@@ -37,7 +35,6 @@ export function BrandImage({
   ratio = "16/9",
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px",
   priority = false,
-  signature = false,
   className,
   imgClassName,
 }: BrandImageProps) {
@@ -63,12 +60,6 @@ export function BrandImage({
           sizes={sizes}
           priority={priority}
           className={cn("object-cover", imgClassName)}
-        />
-      ) : null}
-      {signature ? (
-        <span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-gold"
         />
       ) : null}
     </figure>

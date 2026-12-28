@@ -1,7 +1,6 @@
 import React from "react";
 import type { ServerProps } from "payload";
-
-import packageInfo from "../../../package.json";
+import { isInboxRole } from "../../access/roles";
 
 /**
  * Admin dashboard home — rendered above the collection cards so editors land
@@ -10,20 +9,22 @@ import packageInfo from "../../../package.json";
  */
 
 const CONTENT = [
-  { slug: "products", label: "Products" },
-  { slug: "services", label: "Services" },
-  { slug: "projects", label: "Projects" },
-  { slug: "posts", label: "Blog Posts" },
-  { slug: "testimonials", label: "Testimonials" },
-  { slug: "faqs", label: "FAQs" },
+  { slug: "products", ar: "المنتجات", en: "Products" },
+  { slug: "posts", ar: "المقالات والأدلة", en: "Articles & guides" },
+  { slug: "services", ar: "الخدمات", en: "Services" },
+  { slug: "projects", ar: "المشاريع", en: "Projects" },
+  { slug: "testimonials", ar: "آراء العملاء", en: "Testimonials" },
+  { slug: "faqs", ar: "الأسئلة الشائعة", en: "FAQs" },
 ] as const;
 
 const QUICK_ACTIONS = [
-  { href: "/admin/collections/products/create", label: "+ Add Product" },
-  { href: "/admin/collections/projects/create", label: "+ Add Project" },
-  { href: "/admin/collections/services/create", label: "+ Add Service" },
-  { href: "/admin/collections/posts/create", label: "+ Create Blog Post" },
+  { href: "/write/new", ar: "اكتب مقالة", en: "Write an article" },
+  { href: "/write/products/new", ar: "أضف منتجاً", en: "Add a product" },
+  { href: "/admin/collections/projects/create", ar: "أضف مشروعاً", en: "Add a project" },
+  { href: "/admin/collections/testimonials/create", ar: "أضف رأي عميل", en: "Add a testimonial" },
 ] as const;
+
+type Lang = "ar" | "en";
 
 type RecentDoc = {
   id: number | string;
@@ -33,6 +34,11 @@ type RecentDoc = {
   updatedAt: string;
 };
 
+/* Articles and products open in the simple staff pages; everything else in the admin forms. */
+const SIMPLE: Record<string, string> = { posts: "/write", products: "/write/products" };
+const listHref = (slug: string) => SIMPLE[slug] ?? `/admin/collections/${slug}`;
+const docHref = (d: RecentDoc) => `${listHref(d.collection)}/${d.id}`;
+
 const titleOf = (doc: Record<string, unknown>): string => {
   for (const key of ["name", "title", "customerName", "question", "filename"]) {
     const v = doc[key];
@@ -41,8 +47,9 @@ const titleOf = (doc: Record<string, unknown>): string => {
   return `#${doc.id}`;
 };
 
-const fmtDate = (iso: string): string =>
-  new Intl.DateTimeFormat("en", {
+const fmtDate = (iso: string, lang: Lang): string =>
+  new Intl.DateTimeFormat(lang === "ar" ? "ar-JO-u-nu-latn" : "en", {
+    timeZone: "Asia/Amman",
     month: "short",
     day: "numeric",
     hour: "2-digit",
@@ -60,8 +67,6 @@ const h2: React.CSSProperties = {
   margin: "0 0 0.75rem",
   fontSize: "0.8rem",
   fontWeight: 600,
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
   color: "var(--theme-elevation-500)",
 };
 const listLink: React.CSSProperties = {
@@ -80,12 +85,30 @@ const muted: React.CSSProperties = {
   fontSize: "0.8rem",
 };
 
+/* Plain <a>: the admin is a separate root layout, so a full page load is correct. */
+/* eslint-disable @next/next/no-html-link-for-pages */
 export async function BeforeDashboard(props: ServerProps) {
-  const { payload, user } = props;
+  const { payload, user, i18n } = props;
+  const lang: Lang = i18n?.language === "en" ? "en" : "ar";
+  const t = (ar: string, en: string) => (lang === "ar" ? ar : en);
+  const canSeeRequests = isInboxRole(user as Parameters<typeof isInboxRole>[0]);
+
+  // Customer details: queried only for roles allowed to open them.
+  const requests = canSeeRequests
+    ? await payload
+        .find({
+          collection: "contact-requests",
+          where: { state: { equals: "new" } },
+          sort: "-createdAt",
+          limit: 5,
+          depth: 0,
+        })
+        .catch(() => null)
+    : null;
 
   const counts: Record<string, number> = {};
   await Promise.all(
-    [...CONTENT.map((c) => c.slug), "media" as const].map(async (slug) => {
+    CONTENT.map((c) => c.slug).map(async (slug) => {
       try {
         const res = await payload.count({ collection: slug });
         counts[slug] = res.totalDocs;
@@ -117,12 +140,12 @@ export async function BeforeDashboard(props: ServerProps) {
   };
 
   const [latestProducts, latestProjects, latestPosts, ...restRecents] = await Promise.all([
-    recentOf("products", "Product", 4),
-    recentOf("projects", "Project", 4),
-    recentOf("posts", "Blog Post", 4),
-    recentOf("services", "Service", 3),
-    recentOf("testimonials", "Testimonial", 3),
-    recentOf("faqs", "FAQ", 3),
+    recentOf("products", t("منتج", "Product"), 4),
+    recentOf("projects", t("مشروع", "Project"), 4),
+    recentOf("posts", t("مقال", "Article"), 4),
+    recentOf("services", t("خدمة", "Service"), 3),
+    recentOf("testimonials", t("رأي عميل", "Testimonial"), 3),
+    recentOf("faqs", t("سؤال", "FAQ"), 3),
   ]);
 
   // "Recent updates": everything merged, newest first.
@@ -131,14 +154,10 @@ export async function BeforeDashboard(props: ServerProps) {
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 8);
 
-  const dbKind = (process.env.DATABASE_URI || "").startsWith("postgres")
-    ? "Postgres (Supabase)"
-    : "SQLite (local dev)";
-
   const latestLists: { heading: string; items: RecentDoc[] }[] = [
-    { heading: "Latest Products", items: latestProducts },
-    { heading: "Latest Projects", items: latestProjects },
-    { heading: "Latest Blog Posts", items: latestPosts },
+    { heading: t("أحدث المنتجات", "Latest products"), items: latestProducts },
+    { heading: t("أحدث المشاريع", "Latest projects"), items: latestProjects },
+    { heading: t("أحدث المقالات", "Latest articles"), items: latestPosts },
   ];
 
   return (
@@ -146,25 +165,44 @@ export async function BeforeDashboard(props: ServerProps) {
       {/* Greeting + system status */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "0.5rem" }}>
         <h1 style={{ margin: 0, fontSize: "1.6rem" }}>
-          {`Welcome back${user?.name ? `, ${user.name}` : ""}`}
+          {`${t("أهلاً", "Welcome")}${user?.name ? ` ${user.name}` : ""}`}
         </h1>
-        <span style={{ ...muted }}>
-          {`v${packageInfo.version} · ${dbKind} · DB connected · ${counts.media ?? 0} media files`}
-        </span>
+        <a href="/" target="_blank" rel="noreferrer" style={{ color: "var(--theme-text)" }}>
+          {t("افتح الموقع", "Open the website")}
+        </a>
       </div>
+
+      {/* New website requests — the one thing here that needs action */}
+      {requests ? (
+        <div style={card}>
+          <h2 style={h2}>{`${t("طلبات جديدة من الموقع", "New website requests")} (${requests.totalDocs})`}</h2>
+          {requests.docs.length === 0 ? (
+            <p style={{ ...muted, margin: 0 }}>{t("لا طلبات جديدة.", "No new requests.")}</p>
+          ) : (
+            requests.docs.map((r) => (
+              <a key={r.id} href={`/admin/collections/contact-requests/${r.id}`} style={listLink}>
+                <span>
+                  {r.name} · <bdi dir="ltr">{r.phone}</bdi>
+                </span>
+                <span style={muted}>{fmtDate(r.createdAt, lang)}</span>
+              </a>
+            ))
+          )}
+        </div>
+      ) : null}
 
       {/* Stat tiles */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0.75rem" }}>
         {CONTENT.map((c) => (
           <a
             key={c.slug}
-            href={`/admin/collections/${c.slug}`}
+            href={listHref(c.slug)}
             style={{ ...card, textDecoration: "none", color: "var(--theme-text)" }}
           >
             <div style={{ fontSize: "1.9rem", fontWeight: 700, lineHeight: 1 }}>
               {counts[c.slug] ?? 0}
             </div>
-            <div style={{ ...muted, marginTop: "0.4rem" }}>{c.label}</div>
+            <div style={{ ...muted, marginTop: "0.4rem" }}>{c[lang]}</div>
           </a>
         ))}
       </div>
@@ -185,7 +223,7 @@ export async function BeforeDashboard(props: ServerProps) {
               textDecoration: "none",
             }}
           >
-            {a.label}
+            {a[lang]}
           </a>
         ))}
       </div>
@@ -196,12 +234,12 @@ export async function BeforeDashboard(props: ServerProps) {
           <div key={list.heading} style={card}>
             <h2 style={h2}>{list.heading}</h2>
             {list.items.length === 0 ? (
-              <p style={{ ...muted, margin: 0 }}>Nothing yet.</p>
+              <p style={{ ...muted, margin: 0 }}>{t("لا شيء بعد.", "Nothing yet.")}</p>
             ) : (
               list.items.map((d) => (
-                <a key={`${d.collection}-${d.id}`} href={`/admin/collections/${d.collection}/${d.id}`} style={listLink}>
+                <a key={`${d.collection}-${d.id}`} href={docHref(d)} style={listLink}>
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.title}</span>
-                  <span style={muted}>{fmtDate(d.updatedAt)}</span>
+                  <span style={muted}>{fmtDate(d.updatedAt, lang)}</span>
                 </a>
               ))
             )}
@@ -209,14 +247,14 @@ export async function BeforeDashboard(props: ServerProps) {
         ))}
 
         <div style={card}>
-          <h2 style={h2}>Recent Activity</h2>
+          <h2 style={h2}>{t("آخر التعديلات", "Recent activity")}</h2>
           {recentUpdates.map((d) => (
-            <a key={`${d.collection}-${d.id}-r`} href={`/admin/collections/${d.collection}/${d.id}`} style={listLink}>
+            <a key={`${d.collection}-${d.id}-r`} href={docHref(d)} style={listLink}>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 <span style={{ ...muted, marginInlineEnd: "0.4rem" }}>{d.label}</span>
                 {d.title}
               </span>
-              <span style={muted}>{fmtDate(d.updatedAt)}</span>
+              <span style={muted}>{fmtDate(d.updatedAt, lang)}</span>
             </a>
           ))}
         </div>

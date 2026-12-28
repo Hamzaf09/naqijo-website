@@ -63,14 +63,11 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "relative whitespace-nowrap py-1 text-[0.95rem] font-medium text-fg-muted transition-colors duration-200 hover:text-fg",
-                isActive(item.href) && "text-fg",
+                "whitespace-nowrap py-1 text-[0.95rem] font-medium text-fg-muted transition-colors duration-200 hover:text-fg",
+                isActive(item.href) && "font-semibold text-primary hover:text-primary",
               )}
             >
               {t(`nav.${item.key}`)}
-              {isActive(item.href) ? (
-                <span className="absolute inset-x-0 -bottom-1 mx-auto h-0.5 w-5 rounded-full bg-gold" />
-              ) : null}
             </Link>
           ))}
         </nav>

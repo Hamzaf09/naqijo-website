@@ -48,7 +48,6 @@ export function SolutionRow({
           media={media}
           locale={locale}
           ratio="4/3"
-          signature
           sizes="(max-width: 1024px) 100vw, 600px"
         />
       </RevealImage>

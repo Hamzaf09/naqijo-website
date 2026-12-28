@@ -43,7 +43,6 @@ export function PageHero({ eyebrow, title, lead, image, media, locale }: PageHer
               locale={locale}
               ratio="21/9"
               priority
-              signature
               sizes="(max-width: 1320px) 100vw, 1320px"
               className="shadow-[var(--shadow-lg)]"
             />

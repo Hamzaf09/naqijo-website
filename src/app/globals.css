@@ -122,3 +122,80 @@
 [dir="rtl"] h3.font-display {
   line-height: 1.4;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Articles written in the admin (rich text → plain HTML tags).
+   ───────────────────────────────────────────────────────────── */
+.article-body > * > * + *,
+.article-body > * + * {
+  margin-top: 1.4em;
+}
+.article-body :is(h1, h2, h3, h4) {
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 2em;
+}
+.article-body :is(h1, h2) {
+  font-size: 1.6em;
+}
+.article-body h3 {
+  font-size: 1.3em;
+}
+.article-body h4 {
+  font-size: 1.1em;
+}
+.article-body :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body li + li {
+  margin-top: 0.5em;
+}
+.article-body li::marker {
+  color: var(--gold);
+}
+.article-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.article-body blockquote {
+  background: var(--bg-blue);
+  border-radius: var(--radius-lg);
+  padding: 1.25em 1.5em;
+}
+.article-body img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+}
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.article-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.article-body :is(td, th) {
+  border: 1px solid var(--border);
+  padding: 0.6em 0.9em;
+  text-align: start;
+}
+
+/* Water surface (components/site/water-surface.tsx) */
+.water-drift {
+  animation: water-drift linear infinite;
+  will-change: transform;
+}
+@keyframes water-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

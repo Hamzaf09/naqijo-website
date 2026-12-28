@@ -1,4 +1,5 @@
 import type { CollectionBeforeChangeHook, Field } from "payload";
+import { authenticatedField } from "../../access/authenticated";
 
 /**
  * Audit trail shared by all content collections: who created, last updated,
@@ -10,18 +11,21 @@ export const auditFields: Field[] = [
     name: "createdBy",
     type: "relationship",
     relationTo: "users",
+    access: { read: authenticatedField },
     admin: { position: "sidebar", readOnly: true },
   },
   {
     name: "updatedBy",
     type: "relationship",
     relationTo: "users",
+    access: { read: authenticatedField },
     admin: { position: "sidebar", readOnly: true },
   },
   {
     name: "publishedBy",
     type: "relationship",
     relationTo: "users",
+    access: { read: authenticatedField },
     admin: { position: "sidebar", readOnly: true },
   },
   {

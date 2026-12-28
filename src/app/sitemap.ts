@@ -1,15 +1,17 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getServerURL } from "@/lib/env";
-import { getProductSlugs } from "@/data/products";
+import { getProductCategories, getProductSlugs } from "@/data/products";
 import { getServiceSlugs } from "@/data/services";
 import { getProjectSlugs } from "@/data/projects";
 import { getGuideSlugs } from "@/data/guides";
+import { getPosts, type Post } from "@/data/posts";
 import { categoryContent } from "@/content/product-categories";
 
 const staticRoutes = [
   "",
   "/about",
+  "/blog",
   "/commercial-water-treatment",
   "/consultation",
   "/contact",
@@ -24,23 +26,25 @@ const staticRoutes = [
   "/water-filters-amman",
 ] as const;
 
-/** Indexable product-category landing pages (static category taxonomy). */
-const categoryRoutes = Object.keys(categoryContent).map(
-  (key) => `/products/category/${key}`,
-);
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getServerURL();
   const now = new Date();
 
   // Slugs come from the CMS; fall back to empty lists so a build with an
   // unreachable/empty DB still produces a valid sitemap of the static routes.
-  const [productSlugs, serviceSlugs, projectSlugs, guideSlugs] = await Promise.all([
+  const [productSlugs, serviceSlugs, projectSlugs, guideSlugs, categories, ...posts] = await Promise.all([
     getProductSlugs().catch(() => [] as string[]),
     getServiceSlugs().catch(() => [] as string[]),
     getProjectSlugs().catch(() => [] as string[]),
     getGuideSlugs().catch(() => [] as string[]),
+    getProductCategories().catch(() => []),
+    // Never reject: getPosts returns [] when the database is unreachable.
+    ...routing.locales.flatMap((l) => [getPosts("article", l), getPosts("guide", l)]),
   ]);
+
+  const categoryRoutes = [
+    ...new Set([...Object.keys(categoryContent), ...categories.map((c) => c.key)]),
+  ].map((key) => `/products/category/${key}`);
 
   // Every canonical URL points at its ar/en language alternates (hreflang) so
   // search engines cluster the two locales instead of treating them as dupes.
@@ -63,6 +67,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       urls.push({
         url: `${base}/${locale}${path}`,
         lastModified: now,
+        alternates: { languages },
+      });
+    }
+  }
+
+  // Posts are listed only in the languages they are written in.
+  const byPath = new Map<string, Post>();
+  for (const p of posts.flat()) {
+    if (p.kind === "guide" && guideSlugs.includes(p.slug)) continue; // already listed above
+    byPath.set(`/${p.kind === "guide" ? "guides" : "blog"}/${p.slug}`, p);
+  }
+  for (const [path, p] of byPath) {
+    const languages = Object.fromEntries(p.locales.map((l) => [l, `${base}/${l}${path}`]));
+    for (const l of p.locales) {
+      urls.push({
+        url: `${base}/${l}${path}`,
+        lastModified: new Date(p.updatedAt),
         alternates: { languages },
       });
     }

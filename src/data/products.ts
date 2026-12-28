@@ -35,6 +35,9 @@ import {
  * resurrects it).
  */
 
+/** Manual order; products sharing a number (new ones start at 0) show newest first. */
+export const PRODUCT_SORT = ["order", "-createdAt"];
+
 const PUBLISHED = { _status: { equals: "published" } } as const;
 
 type MaybeLocalized = Partial<Record<string, string>> | string | null | undefined;
@@ -205,6 +208,31 @@ export async function getProductCategories(): Promise<ProductCategory[]> {
   return staticCategories.map((c) => ({ key: c.key, label: c.label }));
 }
 
+export interface CmsCategory {
+  key: string;
+  label: LocalizedString;
+  description: LocalizedString;
+}
+
+/** One published category from the admin (null when missing or unreachable). */
+export async function getCmsCategory(key: string): Promise<CmsCategory | null> {
+  const payload = await getPayloadClient();
+  const res = await payload.find({
+    collection: "categories",
+    locale: "all",
+    where: { and: [{ slug: { equals: key } }, { status: { equals: "published" } }] },
+    limit: 1,
+    depth: 0,
+  });
+  const doc = res.docs[0] as unknown as Record<string, unknown> | undefined;
+  if (!doc) return null;
+  return {
+    key,
+    label: L(doc.name as MaybeLocalized),
+    description: L(doc.description as MaybeLocalized),
+  };
+}
+
 export async function getAllProducts(): Promise<Product[]> {
   if (await cmsHasProducts()) {
     try {
@@ -213,7 +241,7 @@ export async function getAllProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: PUBLISHED,
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 200,
         depth: 2,
       });
@@ -280,7 +308,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: { and: [{ showOnHomepage: { equals: true } }, PUBLISHED] },
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 24,
         depth: 2,
       });
@@ -290,7 +318,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
         collection: "products",
         locale: "all",
         where: { and: [{ featured: { equals: true } }, PUBLISHED] },
-        sort: "order",
+        sort: PRODUCT_SORT,
         limit: 24,
         depth: 2,
       });

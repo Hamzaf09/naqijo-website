@@ -13,10 +13,13 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/motion/reveal";
-import { getAllGuides, getGuideBySlug } from "@/data/guides";
+import { getAllGuides, getGuideBySlug, getGuidePost } from "@/data/guides";
+import { postMetadata } from "@/lib/post-metadata";
+import { PostArticle } from "@/components/site/post-article";
 import { approvedImages } from "@/config/images";
 
-export const dynamicParams = false;
+// Guides published from the admin render on first visit.
+export const dynamicParams = true;
 export const revalidate = 300;
 
 export async function generateStaticParams() {
@@ -33,6 +36,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: requestedLocale, slug } = await params;
   const locale = requireLocale(requestedLocale);
+  const post = await getGuidePost(slug, locale);
+  if (post) return postMetadata(post, locale, "/guides");
   const g = await getGuideBySlug(slug);
   if (!g) return {};
   return pageMetadata({
@@ -53,6 +58,18 @@ export default async function GuideDetailPage({
   const { locale: requestedLocale, slug } = await params;
   const locale = requireLocale(requestedLocale);
   setRequestLocale(locale);
+
+  // A guide written in the admin wins over the built-in one with the same slug.
+  const post = await getGuidePost(slug, locale);
+  if (post) {
+    return (
+      <PostArticle
+        post={post}
+        locale={locale}
+        section={{ label: locale === "ar" ? "الأدلة" : "Guides", path: "/guides" }}
+      />
+    );
+  }
 
   const g = await getGuideBySlug(slug);
   if (!g) notFound();
