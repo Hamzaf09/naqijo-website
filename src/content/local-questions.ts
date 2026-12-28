@@ -133,6 +133,45 @@ export const maintenanceQuestions: Record<Locale, QuestionItem[]> = {
   ],
 };
 
+export const consultationQuestions: Record<Locale, QuestionItem[]> = {
+  ar: [
+    {
+      q: "هل فحص المياه مجاني؟",
+      a: "نعم. تفحص نقي الرابية جودة المياه واحتياج البيت مجاناً قبل أن توصي بأي نظام، ودون أي التزام بالشراء.",
+    },
+    {
+      q: "ماذا يحدث في زيارة الفحص؟",
+      a: "يفحص المهندس جودة المياه والمساحة المتاحة للتركيب وكمية الاستهلاك، ثم يقترح النظام المناسب والبدائل الممكنة.",
+    },
+    {
+      q: "متى أستلم الخطة والسعر؟",
+      a: "خلال 48 ساعة. تشمل الخطة المواصفات والتكلفة والضمان، لتقارن وتقرر على راحتك.",
+    },
+    {
+      q: "كيف أحجز موعداً؟",
+      a: "املأ نموذج التواصل في الموقع، أو أرسل واتساب إلى 0792900008 مع اسم منطقتك في عمّان ونوع المشكلة التي تلاحظها في المياه.",
+    },
+  ],
+  en: [
+    {
+      q: "Is the water test free?",
+      a: "Yes. Naqi Al Rabia tests your water quality and assesses your needs for free before recommending any system, with no obligation to buy.",
+    },
+    {
+      q: "What happens during the visit?",
+      a: "The engineer checks water quality, the space available and how much water you use, then suggests the right system and possible alternatives.",
+    },
+    {
+      q: "When do I get the plan and price?",
+      a: "Within 48 hours. The plan covers specifications, cost and warranty, so you can compare and decide in your own time.",
+    },
+    {
+      q: "How do I book?",
+      a: "Fill in the contact form on this website, or send a WhatsApp message to +962 79 290 0008 with your area in Amman and the problem you notice in the water.",
+    },
+  ],
+};
+
 /**
  * Search titles for the service pages. The page headline is a slogan, which
  * says nothing in a list of search results.

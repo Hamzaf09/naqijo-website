@@ -13,6 +13,9 @@ import { GoogleLocalLinks } from "@/components/site/google-local-links";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { getAllProducts } from "@/data/products";
+import { filterPriceAnswer } from "@/lib/price-answers";
+import { PriceList } from "@/components/site/price-list";
 import { getSettings } from "@/data/settings";
 import { QuestionList } from "@/components/site/question-list";
 import { RelatedGuides } from "@/components/site/related-guides";
@@ -50,7 +53,12 @@ export default async function WaterFiltersAmmanPage({
   const { locale: requestedLocale } = await params;
   const locale = requireLocale(requestedLocale);
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const [settings, products] = await Promise.all([getSettings(), getAllProducts()]);
+  // The first question is the price: answer it with the published prices.
+  const priceAnswer = filterPriceAnswer(products, locale);
+  const questions = ammanQuestions[locale].map((item, i) =>
+    i === 0 && priceAnswer ? { ...item, a: priceAnswer } : item,
+  );
 
   const home = locale === "ar" ? "الرئيسية" : "Home";
   const pageLabel = locale === "ar" ? "فلاتر مياه عمّان" : "Water Filters Amman";
@@ -228,8 +236,11 @@ export default async function WaterFiltersAmmanPage({
         <Container>
           <QuestionList
             title={locale === "ar" ? "أسئلة عن فلاتر المياه في عمّان" : "Questions about water filters in Amman"}
-            items={ammanQuestions[locale]}
+            items={questions}
           />
+          <div className="mt-16">
+            <PriceList products={products} locale={locale} />
+          </div>
           <div className="mt-14">
             <RelatedGuides
               slugs={["water-filter-cost-jordan", "tds-in-drinking-water", "ro-water-waste", "choosing-a-water-filter"]}

@@ -17,6 +17,7 @@ export const revalidate = 300;
 const content = {
   ar: {
     label: "المدونة",
+    metaTitle: "مدونة المياه والطاقة والعناية بالبيت",
     home: "الرئيسية",
     title: "مدونة نقي الرابية",
     lead: "مقالات بقلم مؤسس الشركة وفريقها عن المياه والطاقة والعناية بالبيت.",
@@ -28,6 +29,7 @@ const content = {
   },
   en: {
     label: "Blog",
+    metaTitle: "Water, Energy & Home Care Blog",
     home: "Home",
     title: "The NaqiJo blog",
     lead: "Articles by our founder and team on water, energy and caring for your home.",
@@ -44,7 +46,10 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
   const c = content[locale];
-  return pageMetadata({ locale, path: "/blog", title: c.label, description: c.description });
+  const metadata = pageMetadata({ locale, path: "/blog", title: c.metaTitle, description: c.description });
+  // An empty page has nothing to offer a searcher; it opens up with the first article.
+  const posts = await getPosts("article", locale);
+  return posts.length > 0 ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function BlogPage({ params }: Props) {

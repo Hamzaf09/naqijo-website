@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllGuides } from "@/content/guides";
-import { ammanQuestions, companyQuestions, maintenanceQuestions, systemTable } from "@/content/local-questions";
+import { ammanQuestions, companyQuestions, consultationQuestions, maintenanceQuestions, systemTable } from "@/content/local-questions";
 import { productSchema, siteGraph } from "@/lib/schema";
 
 const product = { name: "ف", description: "و", image: "/a.webp", sku: "s", url: "https://x.test/p" };
@@ -33,6 +33,7 @@ describe("search data", () => {
   it("answers the same questions in both languages", () => {
     expect(ammanQuestions.ar).toHaveLength(ammanQuestions.en.length);
     expect(companyQuestions.ar).toHaveLength(companyQuestions.en.length);
+    expect(consultationQuestions.ar).toHaveLength(consultationQuestions.en.length);
     expect(maintenanceQuestions.ar).toHaveLength(maintenanceQuestions.en.length);
     for (const t of Object.values(systemTable)) for (const r of t.rows) expect(r).toHaveLength(t.head.length);
   });

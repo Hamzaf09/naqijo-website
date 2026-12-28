@@ -43,6 +43,11 @@ export interface Guide {
   sections: GuideSection[];
   faqs?: GuideFaq[];
   related: GuideRelatedLink[];
+  /**
+   * Show the published product prices. The last question must be the one about
+   * cartridge cost: its answer is replaced by the current price.
+   */
+  showPrices?: boolean;
   /** Where the figures in the guide come from; shown at the end of it. */
   sources?: { label: L; url: string }[];
 }
@@ -598,6 +603,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "water-filter-cost-jordan",
+    showPrices: true,
     image: "underSinkSystem",
     datePublished: "2026-12-28",
     dateModified: "2026-12-28",
