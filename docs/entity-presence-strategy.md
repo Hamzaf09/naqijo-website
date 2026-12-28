@@ -18,7 +18,7 @@ Name (EN):     Naqi Al Rabia Water & Energy
 Name (AR):     نقي الرابية للمياه والطاقة
 Brand:         NaqiJo
 Address (EN):  Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan
-Address (AR):  خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن
+Address (AR):  خلدا، شارع وصفي التل، مجمع فهد جريسات، الطابق الثاني، عمّان، الأردن
 Phone:         +962 7 9290 0008   (primary / WhatsApp)
 Phone (alt):   +962 7 9230 0005   (office)
 Email:         info@naqijo.com

@@ -15,7 +15,7 @@ local trust. All values below are taken directly from `src/config/site.ts` and
 | Brand (EN) | NaqiJo |
 | Brand (AR) | نقي الرابية |
 | Address (EN) | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan |
-| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن |
+| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريسات، الطابق الثاني، عمّان، الأردن |
 | Locality | Amman (عمّان) |
 | Country | Jordan (JO) |
 | Phone — primary / WhatsApp | +962 79 290 0008 (stored `+962792900008`) |

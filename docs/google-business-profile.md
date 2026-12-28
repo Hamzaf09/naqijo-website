@@ -72,7 +72,7 @@ Keep it factual and conservative. No "#1 / best / leading" claims.
 | Phone (secondary / office) | +962 79 320 0007 |
 | Email | info@naqijo.com |
 | Address | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan |
-| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن |
+| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريسات، الطابق الثاني، عمّان، الأردن |
 
 - **Map pin [CONFIRM]:** drop the exact pin on the real entrance during setup.
 - **Hours:** Saturday to Thursday, 9:00-17:00. Closed Friday.

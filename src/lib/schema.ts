@@ -50,7 +50,7 @@ function postalAddress(locale: Locale) {
   return locale === "ar"
     ? {
         "@type": "PostalAddress",
-        streetAddress: "خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني",
+        streetAddress: "خلدا، شارع وصفي التل، مجمع فهد جريسات، الطابق الثاني",
         addressLocality: "عمّان",
         addressCountry: "JO",
       }
