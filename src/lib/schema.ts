@@ -1,6 +1,7 @@
 import { siteConfig, googleConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
+import type { AvailabilityKey, ProductPrice } from "@/data/product-types";
 
 /**
  * Centralized Schema.org (JSON-LD) builders. Only verified company facts are
@@ -72,6 +73,7 @@ function organizationNode(locale: Locale) {
     image: absoluteUrl("/icon-512.png"),
     description: descriptions[locale],
     foundingDate: "2005",
+    founder: { "@type": "Person", name: siteConfig.founder.name[locale] },
     areaServed: AREA_SERVED,
     email: siteConfig.email,
     telephone: siteConfig.phones[0],
@@ -94,11 +96,18 @@ function localBusinessNode(locale: Locale) {
     alternateName: alternateNames(names[locale]),
     url: absoluteUrl(`/${locale}`),
     logo: absoluteUrl("/icon-512.png"),
-    image: absoluteUrl("/icon-512.png"),
+    image: absoluteUrl("/images/brand/og-default.jpg"),
     description: descriptions[locale],
     telephone: siteConfig.phones[0],
     email: siteConfig.email,
     address: postalAddress(locale),
+    geo: { "@type": "GeoCoordinates", ...siteConfig.geo },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: siteConfig.officeHours.days,
+      opens: siteConfig.officeHours.opens,
+      closes: siteConfig.officeHours.closes,
+    },
     areaServed: AREA_SERVED,
     // Only emitted when a real, verified Google Maps URL is configured — never a
     // fabricated map link. Same for sameAs (empty until official profiles exist).
@@ -147,6 +156,25 @@ export function breadcrumbSchema(items: Crumb[], locale: Locale) {
   };
 }
 
+const schemaAvailability: Record<AvailabilityKey, string> = {
+  available: "https://schema.org/InStock",
+  "on-order": "https://schema.org/BackOrder",
+  "out-of-stock": "https://schema.org/OutOfStock",
+};
+
+/** Only for products with a published price, so it always matches the page. */
+function offer(price: ProductPrice, availability: AvailabilityKey = "available", url: string) {
+  const common = {
+    priceCurrency: price.currency,
+    availability: schemaAvailability[availability],
+    url,
+    seller: { "@id": ORG_ID },
+  };
+  return price.startingFrom
+    ? { "@type": "AggregateOffer", lowPrice: price.amount, offerCount: 1, ...common }
+    : { "@type": "Offer", price: price.amount, ...common };
+}
+
 export function productSchema(opts: {
   name: string;
   description: string;
@@ -154,6 +182,8 @@ export function productSchema(opts: {
   category?: string;
   sku: string;
   url: string;
+  price?: ProductPrice | null;
+  availability?: AvailabilityKey;
 }) {
   return {
     "@context": "https://schema.org",
@@ -166,6 +196,7 @@ export function productSchema(opts: {
     sku: opts.sku,
     url: opts.url,
     manufacturer: { "@id": ORG_ID },
+    ...(opts.price ? { offers: offer(opts.price, opts.availability, opts.url) } : {}),
   };
 }
 
@@ -200,6 +231,8 @@ export function articleSchema(opts: {
   image?: string;
   /** Set only for articles really signed by a person (the founder). */
   authorName?: string;
+  /** Pages the article takes its figures from. */
+  citation?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -218,6 +251,7 @@ export function articleSchema(opts: {
       ? { "@type": "Person", name: opts.authorName, worksFor: { "@id": ORG_ID } }
       : { "@id": ORG_ID, name: names[opts.locale] },
     publisher: { "@id": ORG_ID },
+    ...(opts.citation ? { citation: opts.citation } : {}),
     isPartOf: { "@id": WEBSITE_ID },
   };
 }

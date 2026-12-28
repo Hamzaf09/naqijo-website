@@ -1,4 +1,4 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { requireLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -7,18 +7,20 @@ import { Container, Section } from "@/ui/container";
 import { H2, H3 } from "@/ui/typography";
 import { PageHero } from "@/components/site/page-hero";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { QuestionList } from "@/components/site/question-list";
+import { maintenanceQuestions } from "@/content/local-questions";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
   const locale = requireLocale(requestedLocale);
-  const t = await getTranslations({ locale, namespace: "nav" });
+  const title = locale === "ar" ? "صيانة فلاتر المياه في عمّان وتغيير الشمعات" : "Water Filter Maintenance & Cartridges in Amman";
   const description =
     locale === "ar"
-      ? "خدمات صيانة وتركيب واستبدال حشوات فلاتر المياه وعقود الصيانة الدورية من نقي الرابية في الأردن."
-      : "Water filter maintenance, installation, cartridge replacement and scheduled service contracts from Naqi Al Rabia in Jordan.";
-  return pageMetadata({ locale, path: "/maintenance", title: t("maintenance"), description });
+      ? "صيانة فلاتر المياه في عمّان: فحص النظام، وتغيير الشمعات والغشاء، وعقود صيانة دورية للمنازل والشركات. اتصل بنقي الرابية: 0792900008."
+      : "Water filter maintenance in Amman: system checks, cartridge and membrane changes, and service contracts for homes and businesses. Call +962 79 290 0008.";
+  return pageMetadata({ locale, path: "/maintenance", title, description });
 }
 
 const content = {
@@ -102,6 +104,15 @@ export default async function MaintenancePage({ params }: { params: Promise<{ lo
               </Reveal>
             ))}
           </RevealGroup>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <QuestionList
+            title={locale === "ar" ? "أسئلة عن صيانة فلاتر المياه" : "Questions about water filter maintenance"}
+            items={maintenanceQuestions[locale]}
+          />
         </Container>
       </Section>
 

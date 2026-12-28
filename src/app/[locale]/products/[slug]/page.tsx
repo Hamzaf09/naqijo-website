@@ -7,7 +7,7 @@ import type { SerializedEditorState } from "lexical";
 import { requireLocale, routing } from "@/i18n/routing";
 import { pageMetadata, absoluteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { productSchema, breadcrumbSchema } from "@/lib/schema";
+import { productSchema, breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { RelatedGuides, guidesForCategory } from "@/components/site/related-guides";
 import { Link } from "@/i18n/navigation";
 import { Container, Section } from "@/ui/container";
@@ -127,7 +127,12 @@ export default async function ProductDetailPage({
     ...(category ? { category: category[locale] } : {}),
     sku: product.slug,
     url: productUrl,
+    price: product.price,
+    availability: product.availability,
   });
+  const faqLd = product.faqs.length
+    ? [faqPageSchema(product.faqs.map((f) => ({ question: f.question[locale], answer: f.answer[locale] })))]
+    : [];
   const breadcrumbLd = breadcrumbSchema(
     [
       { name: c.breadcrumbHome, path: "/" },
@@ -142,7 +147,7 @@ export default async function ProductDetailPage({
 
   return (
     <>
-      <JsonLd data={[productLd, breadcrumbLd]} />
+      <JsonLd data={[productLd, breadcrumbLd, ...faqLd]} />
       {/* ---------------- HERO ---------------- */}
       <section className="pt-10 sm:pt-14">
         <Container>

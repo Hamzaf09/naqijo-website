@@ -6,6 +6,8 @@ import { Container, Section } from "@/ui/container";
 import { H2, H3 } from "@/ui/typography";
 import { PageHero } from "@/components/site/page-hero";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { QuestionList } from "@/components/site/question-list";
+import { companyQuestions } from "@/content/local-questions";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 
@@ -174,6 +176,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </p>
             </div>
           </Reveal>
+        </Container>
+      </Section>
+
+      <Section className="bg-bg-subtle">
+        <Container>
+          <QuestionList title={locale === "ar" ? "أسئلة عن الشركة" : "Questions about the company"} items={companyQuestions[locale]} />
         </Container>
       </Section>
 

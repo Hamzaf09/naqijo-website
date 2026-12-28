@@ -29,7 +29,7 @@ interface PageMetadataInput {
 const ogLocale: Record<Locale, string> = { ar: "ar_JO", en: "en_US" };
 
 /** Brand fallback OG image when a page has no specific one. */
-const DEFAULT_OG_IMAGE = "/icon-512.png";
+const DEFAULT_OG_IMAGE = "/images/brand/og-default.jpg";
 
 /**
  * Build per-page metadata with a correct self-referential canonical and

@@ -93,7 +93,7 @@ export const categoryContent: Record<string, CategoryContent> = {
       en: "Central Whole-Home Filtration",
     },
     metaTitle: {
-      ar: "فلتر مياه مركزي للمنزل (سنترال فلتر)",
+      ar: "فلاتر مياه مركزية للمنزل في عمّان",
       en: "Central Water Filtration Systems for the Whole Home",
     },
     metaDescription: {

@@ -27,9 +27,16 @@ export const siteConfig = {
     ar: "متاحون 7 أيام في الأسبوع",
     en: "Available 7 Days a Week",
   },
+  // Position and office hours as shown on the company's Google Maps listing.
+  geo: { latitude: 31.9963697, longitude: 35.8376479 },
+  officeHours: {
+    days: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    opens: "09:00",
+    closes: "17:00",
+  },
   social: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/people/%D9%86%D9%82%D9%8A-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D9%8A%D8%A9-naqijo/61576560315719/",
+    instagram: "https://www.instagram.com/naqijordan/",
     youtube: "",
     linkedin: "",
   },
@@ -58,25 +65,23 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig;
 
 /**
- * Optional Google local-presence values. These are intentionally NOT hard-coded:
- * they must come from the real, verified Google Business Profile, which requires
- * profile ownership we do not have here. They are read from environment
- * variables so the owner can set them once (e.g. in Vercel) without a code
- * change, and every consumer treats an empty value as "not configured" — so no
- * placeholder or fake Google link is ever rendered.
+ * Google local-presence values. The Maps link is the company's own listing,
+ * confirmed by the owner. The others stay empty until they come from the
+ * verified Business Profile; an empty value hides its button, so no placeholder
+ * or fake Google link is ever rendered.
  *
  *   NEXT_PUBLIC_GOOGLE_MAPS_URL     – the business's Google Maps place URL
  *   NEXT_PUBLIC_GOOGLE_PLACE_ID     – the Google Place ID
  *   NEXT_PUBLIC_GOOGLE_REVIEW_URL   – the "write a review" short link
  *
- * Until these are set, Maps/Directions/Review CTAs and schema `hasMap` stay off.
+ * The environment variable replaces the built-in Maps link when set.
  */
 export const googleConfig: {
   mapsUrl: string;
   placeId: string;
   reviewUrl: string;
 } = {
-  mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ?? "",
+  mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "https://maps.app.goo.gl/LxWoJcyqB8UiJvnC6",
   placeId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID ?? "",
   reviewUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? "",
 };
