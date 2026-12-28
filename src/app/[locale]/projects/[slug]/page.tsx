@@ -33,11 +33,16 @@ export async function generateMetadata({
   const locale = requireLocale(requestedLocale);
   const p = await getProjectBySlug(slug);
   if (!p) return {};
+  const summary = p.shortDescription[locale].trim().replace(/[.،]$/, "");
+  const by =
+    locale === "ar"
+      ? "مشروع من تنفيذ نقي الرابية للمياه والطاقة."
+      : "A project by Naqi Al Rabia Water & Energy.";
   return pageMetadata({
     locale,
     path: `/projects/${slug}`,
     title: p.title[locale],
-    description: p.shortDescription[locale],
+    description: summary.length < 90 ? `${summary}. ${by}` : p.shortDescription[locale],
     ...(p.heroImage?.src
       ? { image: { url: p.heroImage.src, alt: p.heroImage.alt[locale] } }
       : {}),

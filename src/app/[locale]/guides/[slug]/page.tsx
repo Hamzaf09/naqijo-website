@@ -14,6 +14,9 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/motion/reveal";
 import { getAllGuides, getGuideBySlug, getGuidePost } from "@/data/guides";
+import { getAllProducts } from "@/data/products";
+import { cartridgePriceAnswer, filterPriceAnswer } from "@/lib/price-answers";
+import { PriceList } from "@/components/site/price-list";
 import { postMetadata } from "@/lib/post-metadata";
 import { PostArticle } from "@/components/site/post-article";
 import { approvedImages } from "@/config/images";
@@ -74,6 +77,16 @@ export default async function GuideDetailPage({
   const g = await getGuideBySlug(slug);
   if (!g) notFound();
 
+  const products = g.showPrices ? await getAllProducts() : [];
+  const faqs = (g.faqs ?? []).map((f) => ({ q: f.q[locale], a: f.a[locale] }));
+  if (g.showPrices) {
+    const filters = filterPriceAnswer(products, locale);
+    const cartridges = cartridgePriceAnswer(products, locale);
+    const last = faqs.at(-1);
+    if (cartridges && last) last.a = cartridges;
+    if (filters) faqs.unshift({ q: g.title[locale], a: filters });
+  }
+
   const home = locale === "ar" ? "الرئيسية" : "Home";
   const guidesLabel = locale === "ar" ? "الأدلة" : "Guides";
   const url = absoluteUrl(`/${locale}/guides/${slug}`);
@@ -97,9 +110,9 @@ export default async function GuideDetailPage({
     locale,
   );
   const schemas: object[] = [articleLd, breadcrumbLd];
-  if (g.faqs && g.faqs.length > 0) {
+  if (faqs.length > 0) {
     schemas.push(
-      faqPageSchema(g.faqs.map((f) => ({ question: f.q[locale], answer: f.a[locale] }))),
+      faqPageSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
     );
   }
 
@@ -154,19 +167,25 @@ export default async function GuideDetailPage({
               </Reveal>
             ))}
 
-            {g.faqs && g.faqs.length > 0 ? (
+            {g.showPrices ? (
+              <div className="mt-12">
+                <PriceList products={products} locale={locale} />
+              </div>
+            ) : null}
+
+            {faqs.length > 0 ? (
               <div className="mt-16">
                 <Eyebrow>{locale === "ar" ? "أسئلة شائعة" : "Frequently asked"}</Eyebrow>
                 <div className="mt-6">
-                  {g.faqs.map((f, i) => (
+                  {faqs.map((f, i) => (
                     <details key={i} className="group border-b border-border py-6" {...(i === 0 ? { open: true } : {})}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
                         <span className="flex items-start gap-3 font-display text-xl font-bold text-fg">
                           <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full rounded-tr-none bg-gold" />
-                          {f.q[locale]}
+                          {f.q}
                         </span>
                       </summary>
-                      <p className="mt-4 max-w-[60ch] ps-6 leading-relaxed text-fg-muted">{f.a[locale]}</p>
+                      <p className="mt-4 max-w-[60ch] ps-6 leading-relaxed text-fg-muted">{f.a}</p>
                     </details>
                   ))}
                 </div>

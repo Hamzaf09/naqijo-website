@@ -1,4 +1,4 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { requireLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
@@ -6,18 +6,20 @@ import { Container, Section } from "@/ui/container";
 import { H2, H3 } from "@/ui/typography";
 import { PageHero } from "@/components/site/page-hero";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { QuestionList } from "@/components/site/question-list";
+import { consultationQuestions } from "@/content/local-questions";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
   const locale = requireLocale(requestedLocale);
-  const t = await getTranslations({ locale, namespace: "nav" });
+  const title = locale === "ar" ? "استشارة وفحص مياه مجاني في عمّان" : "Free Water Test & Consultation in Amman";
   const description =
     locale === "ar"
-      ? "احجز استشارة مجانية مع مهندسي نقي الرابية لاختيار حل تنقية المياه المناسب لمنزلك أو عملك في الأردن."
-      : "Book a free consultation with Naqi Al Rabia engineers to choose the right water solution for your home or business in Jordan.";
-  return pageMetadata({ locale, path: "/consultation", title: t("consultation"), description });
+      ? "احجز فحص مياه مجانياً في عمّان: يزورك مهندس من نقي الرابية، ويفحص المياه، ويعطيك خطة واضحة بالنظام المناسب وتكلفته وضمانه."
+      : "Book a free water test in Amman. A Naqi Al Rabia engineer visits, tests your water and gives you a clear plan with the right system, cost and warranty.";
+  return pageMetadata({ locale, path: "/consultation", title, description });
 }
 
 const content = {
@@ -93,6 +95,15 @@ export default async function ConsultationPage({ params }: { params: Promise<{ l
               </Reveal>
             ))}
           </RevealGroup>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <QuestionList
+            title={locale === "ar" ? "أسئلة عن الفحص والاستشارة" : "Questions about the test and consultation"}
+            items={consultationQuestions[locale]}
+          />
         </Container>
       </Section>
 

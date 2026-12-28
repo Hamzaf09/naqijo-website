@@ -102,6 +102,8 @@ const nextConfig: NextConfig = {
       { source: "/:locale(ar|en)/service", destination: "/:locale/services", permanent: true },
       { source: "/service", destination: "/ar/services", permanent: true },
       { source: "/:locale(ar|en)/testimonial", destination: "/:locale", permanent: true },
+      { source: "/:locale(ar|en)/product/:rest*", destination: "/:locale/products", permanent: true },
+      { source: "/product/:rest*", destination: "/ar/products", permanent: true },
       { source: "/testimonial", destination: "/ar", permanent: true },
     ];
   },

@@ -66,7 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ar: `${base}/ar${path}`,
       en: `${base}/en${path}`,
     };
-    for (const locale of routing.locales) {
+    for (const [i, locale] of routing.locales.entries()) {
+      // posts[] holds [articles, guides] per language; an empty blog is not indexed.
+      if (path === "/blog" && !posts[i * 2]?.length) continue;
       urls.push({
         url: `${base}/${locale}${path}`,
         ...(changed.has(path) ? { lastModified: changed.get(path) } : {}),
