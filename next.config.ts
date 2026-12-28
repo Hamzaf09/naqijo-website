@@ -92,14 +92,13 @@ const nextConfig: NextConfig = {
     // crawler sends no Accept-Language; it needs a permanent one, or it keeps
     // the old language-less address in its index.
     const crawler = { missing: [{ type: "header" as const, key: "accept-language" }], permanent: true };
+    const sections =
+      "about|blog|commercial-water-treatment|consultation|contact|faq|guides|maintenance|privacy|products|projects|services|terms|water-filters-amman";
     return [
       { source: "/", destination: "/ar", ...crawler },
-      {
-        source:
-          "/:section(about|blog|commercial-water-treatment|consultation|contact|faq|guides|maintenance|privacy|products|projects|services|terms|water-filters-amman)/:rest*",
-        destination: "/ar/:section/:rest*",
-        ...crawler,
-      },
+      // Two rules: with one optional tail, Vercel adds a slash to "/contact".
+      { source: `/:section(${sections})`, destination: "/ar/:section", ...crawler },
+      { source: `/:section(${sections})/:rest+`, destination: "/ar/:section/:rest+", ...crawler },
       { source: "/:locale(ar|en)/service", destination: "/:locale/services", permanent: true },
       { source: "/service", destination: "/ar/services", permanent: true },
       { source: "/:locale(ar|en)/testimonial", destination: "/:locale", permanent: true },
