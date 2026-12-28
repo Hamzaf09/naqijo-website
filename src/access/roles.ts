@@ -28,12 +28,12 @@ export const isAdminRole = (user: AnyUser): boolean => {
   return r === "super-admin" || r === "admin";
 };
 
-const isWriterRole = (user: AnyUser): boolean => {
+export const isWriterRole = (user: AnyUser): boolean => {
   const r = roleOf(user);
   return r === "super-admin" || r === "admin" || r === "editor" || r === "content-manager";
 };
 
-const isDeleterRole = (user: AnyUser): boolean => {
+export const isDeleterRole = (user: AnyUser): boolean => {
   const r = roleOf(user);
   return r === "super-admin" || r === "admin" || r === "editor";
 };

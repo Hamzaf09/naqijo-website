@@ -18,7 +18,7 @@ const CONTENT = [
 ] as const;
 
 const QUICK_ACTIONS = [
-  { href: "/admin/collections/posts/create", ar: "اكتب مقالاً", en: "Write an article" },
+  { href: "/write/new", ar: "اكتب مقالة", en: "Write an article" },
   { href: "/admin/collections/products/create", ar: "أضف منتجاً", en: "Add a product" },
   { href: "/admin/collections/projects/create", ar: "أضف مشروعاً", en: "Add a project" },
   { href: "/admin/collections/testimonials/create", ar: "أضف رأي عميل", en: "Add a testimonial" },
@@ -33,6 +33,11 @@ type RecentDoc = {
   title: string;
   updatedAt: string;
 };
+
+/* Articles open in the simple writing page; everything else in the admin forms. */
+const listHref = (slug: string) => (slug === "posts" ? "/write" : `/admin/collections/${slug}`);
+const docHref = (d: RecentDoc) =>
+  d.collection === "posts" ? `/write/${d.id}` : `/admin/collections/${d.collection}/${d.id}`;
 
 const titleOf = (doc: Record<string, unknown>): string => {
   for (const key of ["name", "title", "customerName", "question", "filename"]) {
@@ -191,7 +196,7 @@ export async function BeforeDashboard(props: ServerProps) {
         {CONTENT.map((c) => (
           <a
             key={c.slug}
-            href={`/admin/collections/${c.slug}`}
+            href={listHref(c.slug)}
             style={{ ...card, textDecoration: "none", color: "var(--theme-text)" }}
           >
             <div style={{ fontSize: "1.9rem", fontWeight: 700, lineHeight: 1 }}>
@@ -232,7 +237,7 @@ export async function BeforeDashboard(props: ServerProps) {
               <p style={{ ...muted, margin: 0 }}>{t("لا شيء بعد.", "Nothing yet.")}</p>
             ) : (
               list.items.map((d) => (
-                <a key={`${d.collection}-${d.id}`} href={`/admin/collections/${d.collection}/${d.id}`} style={listLink}>
+                <a key={`${d.collection}-${d.id}`} href={docHref(d)} style={listLink}>
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.title}</span>
                   <span style={muted}>{fmtDate(d.updatedAt, lang)}</span>
                 </a>
@@ -244,7 +249,7 @@ export async function BeforeDashboard(props: ServerProps) {
         <div style={card}>
           <h2 style={h2}>{t("آخر التعديلات", "Recent activity")}</h2>
           {recentUpdates.map((d) => (
-            <a key={`${d.collection}-${d.id}-r`} href={`/admin/collections/${d.collection}/${d.id}`} style={listLink}>
+            <a key={`${d.collection}-${d.id}-r`} href={docHref(d)} style={listLink}>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 <span style={{ ...muted, marginInlineEnd: "0.4rem" }}>{d.label}</span>
                 {d.title}
