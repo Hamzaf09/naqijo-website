@@ -13,9 +13,9 @@ roughly one post every few days; recycle evergreen ones.
 ---
 
 ### 1. Brand introduction
-- **Title:** Water & energy solutions in Amman since 2005
-- **AR:** نقي الرابية للمياه والطاقة — من عمّان منذ 2005، نصمّم حلول فلترة وتنقية ومعالجة المياه للمنازل والشركات. نبدأ بفحص جودة مياهك ثم نوصي بالحل المناسب.
-- **EN:** Naqi Al Rabia Water & Energy — based in Amman since 2005, engineering water filtration, purification and treatment for homes and businesses. We start with a water-quality assessment, then recommend the right system.
+- **Title:** Water & energy solutions in Amman since 2008
+- **AR:** نقي الرابية للمياه والطاقة — من عمّان منذ 2008، نصمّم حلول فلترة وتنقية ومعالجة المياه للمنازل والشركات. نبدأ بفحص جودة مياهك ثم نوصي بالحل المناسب.
+- **EN:** Naqi Al Rabia Water & Energy — based in Amman since 2008, engineering water filtration, purification and treatment for homes and businesses. We start with a water-quality assessment, then recommend the right system.
 - **CTA:** Learn more → `/about` · **Visual:** team/office · **Basis:** About page · **Intent:** evergreen brand.
 
 ### 2. Reverse osmosis (RO) drinking water

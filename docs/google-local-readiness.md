@@ -23,7 +23,7 @@ ranking is promised. Each item is one of:
 | Services | READY | Documented in `docs/google-business-profile.md`; all on the website. |
 | Products | READY | 7 categories + products on site; product list in GBP doc. |
 | Description | READY | AR/EN drafts (≤750 chars) in the GBP doc. |
-| Hours | NEEDS CONFIRMATION | Site states "Available 7 days a week" (slogan); enter real daily hours in GBP. Not added to schema until confirmed. |
+| Hours | CONFIRMED | Saturday to Thursday, 9:00-17:00 (site, schema and Google Maps match). |
 | Photos | NEEDS EXTERNAL ACTION | Real business photography required — see `docs/google-business-profile-photo-guide.md`. |
 | Reviews | NEEDS EXTERNAL ACTION | Needs GBP + official review link; strategy in `docs/google-reviews-playbook.md`. |
 | Q&A | READY | Seed Q&A (AR/EN) prepared in the GBP doc; **posting** needs GBP access. |

@@ -17,13 +17,13 @@ Address, or Phone (NAP) is the most common thing that weakens local authority.
 Name (EN):     Naqi Al Rabia Water & Energy
 Name (AR):     نقي الرابية للمياه والطاقة
 Brand:         NaqiJo
-Address (EN):  Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Ground Floor, Amman, Jordan
-Address (AR):  خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الأرضي، عمّان، الأردن
+Address (EN):  Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan
+Address (AR):  خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن
 Phone:         +962 7 9290 0008   (primary / WhatsApp)
 Phone (alt):   +962 7 9230 0005   (office)
 Email:         info@naqijo.com
 Website:       https://www.naqijo.com
-Founded:       2005
+Founded:       2008
 ```
 
 Rules: always the international `+962` format; same address wording and order;
@@ -76,10 +76,10 @@ LinkedIn, YouTube.
 - Exact NAP (Section 1)
 - Category: **Water treatment supplier** (primary) + relevant secondaries
 - Short description: reuse the GBP description (EN/AR) from the GBP doc
-- Hours: the **real** opening hours **[CONFIRM]** — consistent across all profiles
+- Hours: Saturday to Thursday, 9:00-17:00 — consistent across all profiles
 - Website link: `https://www.naqijo.com`
 - Logo + cover image: the real brand assets
-- Founded: 2005
+- Founded: 2008
 
 ## 6. Maintenance
 

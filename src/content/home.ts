@@ -54,7 +54,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         { t: "نقاءٌ لا يُساوَم", d: "معدّات معتمدة ومعايير دقيقة — لأن ما يدخل بيتك يمسّ صحة عائلتك." },
         { t: "حلٌّ متكامل", d: "مياه وطاقة وتشطيبات وعزل وصيانة، من مصدرٍ واحدٍ مسؤول." },
         { t: "ضمانٌ يمتدّ", d: "ضمانات تصل إلى خمس سنوات وصيانة دورية لا تغيب بعد التسليم." },
-        { t: "خبرةٌ تُثبِت نفسها", d: "سبعة عشر عاماً من الثقة، ومئات البيوت الأردنية." },
+        { t: "خبرةٌ تُثبِت نفسها", d: "ثمانية عشر عاماً من الثقة، ومئات البيوت الأردنية." },
       ],
     },
     solutions: {
@@ -131,7 +131,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     stats: {
       eyebrow: "أرقامٌ تبني الثقة",
       items: [
-        { v: "+17", l: "عاماً من الخبرة" },
+        { v: "+18", l: "عاماً من الخبرة" },
         { v: "+456", l: "عميلٌ موثوق" },
         { v: "5 سنوات", l: "ضمانٌ يمتد" },
         { v: "24/7", l: "دعمٌ لا يغيب" },
@@ -167,7 +167,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         { t: "Uncompromising purity", d: "Certified equipment and exact standards — because what enters your home touches your family's health." },
         { t: "One integrated solution", d: "Water, energy, finishing, waterproofing and maintenance — from one accountable source." },
         { t: "A warranty that lasts", d: "Warranties up to five years and scheduled maintenance that never disappears after handover." },
-        { t: "Proven experience", d: "Seventeen years of trust, and hundreds of Jordanian homes." },
+        { t: "Proven experience", d: "Eighteen years of trust, and hundreds of Jordanian homes." },
       ],
     },
     solutions: {
@@ -244,7 +244,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     stats: {
       eyebrow: "Numbers that build trust",
       items: [
-        { v: "17+", l: "Years of experience" },
+        { v: "18+", l: "Years of experience" },
         { v: "456+", l: "Trusted clients" },
         { v: "5 years", l: "Extended warranty" },
         { v: "24/7", l: "Support that stays" },
@@ -262,17 +262,17 @@ export const homeContent: Record<Locale, HomeContent> = {
 /**
  * Search-result metadata for the locale home (`/ar`, `/en`). Kept separate from
  * the on-page hero copy so the snippet can be tuned without touching the design.
- * Only verified facts: founded 2005, services listed on the site, free consultation.
+ * Only verified facts: founded 2008, services listed on the site, free consultation.
  */
 export const homeSeo: Record<Locale, { title: string; description: string }> = {
   ar: {
     title: "فلاتر مياه وأنظمة معالجة المياه في عمّان",
     description:
-      "نقي الرابية: فلاتر مياه وتناضح عكسي RO وسوفتنر وفلترة مركزية مع تركيب وصيانة للمنازل والمشاريع في عمّان والأردن منذ 2005. استشارة هندسية مجانية.",
+      "نقي الرابية: فلاتر مياه وتناضح عكسي RO وسوفتنر وفلترة مركزية مع تركيب وصيانة للمنازل والمشاريع في عمّان والأردن منذ 2008. استشارة هندسية مجانية.",
   },
   en: {
     title: "Water Filters & Water Treatment Systems in Amman, Jordan",
     description:
-      "Naqi Al Rabia (NaqiJo): water filters, RO, water softeners and central filtration, with installation and maintenance for homes and projects in Jordan since 2005.",
+      "Naqi Al Rabia (NaqiJo): water filters, RO, water softeners and central filtration, with installation and maintenance for homes and projects in Jordan since 2008.",
   },
 };

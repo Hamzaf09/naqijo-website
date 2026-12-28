@@ -14,15 +14,15 @@ local trust. All values below are taken directly from `src/config/site.ts` and
 | Business name (AR) | **نقي الرابية للمياه والطاقة** |
 | Brand (EN) | NaqiJo |
 | Brand (AR) | نقي الرابية |
-| Address (EN) | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Ground Floor, Amman, Jordan |
-| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الأرضي، عمّان، الأردن |
+| Address (EN) | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan |
+| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن |
 | Locality | Amman (عمّان) |
 | Country | Jordan (JO) |
 | Phone — primary / WhatsApp | +962 79 290 0008 (stored `+962792900008`) |
 | Phone — secondary / office | +962 79 320 0007 (stored `+962793200007`) |
 | Email | info@naqijo.com |
 | Website | https://www.naqijo.com |
-| Founded | 2005 |
+| Founded | 2008 |
 
 **Phone format:** always international `+962`. Display grouping `+962 79 290 0008`;
 machine/`tel:` value `+962792900008`. Never a local `07…` format in citations.

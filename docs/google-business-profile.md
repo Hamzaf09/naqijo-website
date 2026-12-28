@@ -44,7 +44,7 @@ time. Do not add categories for services not actually offered.
 Keep it factual and conservative. No "#1 / best / leading" claims.
 
 **English (≤750 chars):**
-> Naqi Al Rabia Water & Energy (NaqiJo), founded in 2005 and based in Amman,
+> Naqi Al Rabia Water & Energy (NaqiJo), founded in 2008 and based in Amman,
 > provides water filtration, purification and treatment solutions for homes and
 > businesses across Jordan. Our work covers drinking-water systems including
 > reverse osmosis (RO), whole-home central filtration, water softening for hard
@@ -55,7 +55,7 @@ Keep it factual and conservative. No "#1 / best / leading" claims.
 > in water bottling.
 
 **Arabic (≤750 chars):**
-> نقي الرابية للمياه والطاقة (NaqiJo)، تأسست عام 2005 ومقرّها عمّان، تقدّم حلول
+> نقي الرابية للمياه والطاقة (NaqiJo)، تأسست عام 2008 ومقرّها عمّان، تقدّم حلول
 > فلترة وتنقية ومعالجة المياه للمنازل والشركات في الأردن. تشمل أعمالنا أنظمة
 > مياه الشرب ومنها التناضح العكسي (RO)، والفلترة المركزية للمنزل كامل، ومعالجة
 > عسر المياه والكلس (سوفتنر)، وبرادات المياه والشمعات والمضخات — إضافةً إلى
@@ -71,12 +71,11 @@ Keep it factual and conservative. No "#1 / best / leading" claims.
 | Phone (primary / WhatsApp) | +962 79 290 0008 |
 | Phone (secondary / office) | +962 79 320 0007 |
 | Email | info@naqijo.com |
-| Address | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Ground Floor, Amman, Jordan |
-| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الأرضي، عمّان، الأردن |
+| Address | Khalda, Wasfi Al Tal Street, Fahed Jarissat Complex, Second Floor, Amman, Jordan |
+| Address (AR) | خلدا، شارع وصفي التل، مجمع فهد جريصات، الطابق الثاني، عمّان، الأردن |
 
 - **Map pin [CONFIRM]:** drop the exact pin on the real entrance during setup.
-- **Hours [CONFIRM]:** the site says "Available 7 days a week" — enter the real
-  daily opening hours in GBP rather than a slogan. Do not invent specific times.
+- **Hours:** Saturday to Thursday, 9:00-17:00. Closed Friday.
 - **Service area:** Amman (and wider Jordan as coverage is confirmed). Do not
   list neighborhoods or cities that are not actually served.
 
@@ -142,7 +141,7 @@ paste it in place of the placeholders.
 7. Water softening for Amman's hard water — link the softening category.
 8. Preventive maintenance & cartridge replacement — link `/maintenance`.
 9. Commercial water treatment for restaurants, hotels & offices — link `/commercial-water-treatment`.
-10. Company story: engineering water solutions since 2005 — link `/about`.
+10. Company story: engineering water solutions since 2008 — link `/about`.
 
 Keep posts factual; do not announce promotions or claims that are not real.
 

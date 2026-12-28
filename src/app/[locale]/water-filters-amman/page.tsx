@@ -103,8 +103,8 @@ export default async function WaterFiltersAmmanPage({
         title={locale === "ar" ? "فلاتر مياه في عمّان: بيع وتركيب وصيانة" : "Water filters in Amman: supply, installation and service"}
         lead={
           locale === "ar"
-            ? "نقي الرابية للمياه والطاقة، ومقرّها في عمّان منذ 2005، تصمّم حلول تنقية ومعالجة المياه للمنازل والشركات — بفحصٍ هندسي أولاً، ثم التوصية بالحل الأنسب."
-            : "Naqi Al Rabia Water & Energy, based in Amman since 2005, designs water purification and treatment solutions for homes and businesses — engineering assessment first, then the right recommendation."
+            ? "نقي الرابية للمياه والطاقة، ومقرّها في عمّان منذ 2008، تصمّم حلول تنقية ومعالجة المياه للمنازل والشركات — بفحصٍ هندسي أولاً، ثم التوصية بالحل الأنسب."
+            : "Naqi Al Rabia Water & Energy, based in Amman since 2008, designs water purification and treatment solutions for homes and businesses — engineering assessment first, then the right recommendation."
         }
         image="crystalWater"
         locale={locale}

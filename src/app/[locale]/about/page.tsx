@@ -16,14 +16,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = requireLocale(requestedLocale);
   const meta = {
     ar: {
-      title: "عن الشركة — خبرة في حلول المياه منذ 2005",
+      title: "عن الشركة — خبرة في حلول المياه منذ 2008",
       description:
-        "نقي الرابية للمياه والطاقة، تأسست عام 2005، شركة متخصصة في فلترة وتنقية ومعالجة المياه وحلول المياه والطاقة في الأردن والمنطقة.",
+        "نقي الرابية للمياه والطاقة، تأسست عام 2008، شركة متخصصة في فلترة وتنقية ومعالجة المياه وحلول المياه والطاقة في الأردن والمنطقة.",
     },
     en: {
-      title: "About — Water Solutions Expertise Since 2005",
+      title: "About — Water Solutions Expertise Since 2008",
       description:
-        "Naqi Al Rabia Water & Energy, founded in 2005: water filtration, purification and treatment, plus integrated water and energy solutions across Jordan.",
+        "Naqi Al Rabia Water & Energy, founded in 2008: water filtration, purification and treatment, plus integrated water and energy solutions across Jordan.",
     },
   }[locale];
   return pageMetadata({ locale, path: "/about", title: meta.title, description: meta.description });
@@ -40,7 +40,7 @@ const content = {
     companyLabel: "نبذة عن الشركة",
     companyTitle: "نبذة عن شركة نقي الرابية",
     companyParagraphs: [
-      "تأسست نقي الرابية للمياه والطاقة عام 2005، وانطلقت برؤية واضحة تتمثل في تقديم حلول متكاملة بمعايير مهنية عالية في قطاع المياه ومعالجتها.",
+      "تأسست نقي الرابية للمياه والطاقة عام 2008، وانطلقت برؤية واضحة تتمثل في تقديم حلول متكاملة بمعايير مهنية عالية في قطاع المياه ومعالجتها.",
       "تمتد أعمال الشركة وفروعها في الأردن، المملكة العربية السعودية، قطر ودولة الإمارات العربية المتحدة، وتعتمد في آلية عملها على دراسة احتياج العميل، تقديم الحل المناسب، التنفيذ من خلال فرق متخصصة، ثم المتابعة وخدمات ما بعد البيع.",
       "كما تمتلك الشركة نشاطاً في قطاع تعبئة المياه، بما يشمل عبوات 330 مل و200 مل، بالإضافة إلى مياه وعبوات الضيافة المخصصة للشركات والمناسبات وقطاع الأعمال.",
     ],
@@ -69,7 +69,7 @@ const content = {
     companyLabel: "About the company",
     companyTitle: "About Naqi Al-Rabia",
     companyParagraphs: [
-      "Naqi Al-Rabia for Water & Energy was founded in 2005 with a clear vision: to deliver integrated solutions to the highest professional standards across the water and water-treatment sector.",
+      "Naqi Al-Rabia for Water & Energy was founded in 2008 with a clear vision: to deliver integrated solutions to the highest professional standards across the water and water-treatment sector.",
       "The company operates through branches across Jordan, the Kingdom of Saudi Arabia, Qatar and the United Arab Emirates. Its way of working is built on studying each client's need, proposing the right solution, delivering it through specialized teams, and following up with dedicated after-sales service.",
       "The company is also active in water bottling — including 330 ml and 200 ml bottles — alongside dedicated hospitality water and packaging for companies, events and the corporate sector.",
     ],
